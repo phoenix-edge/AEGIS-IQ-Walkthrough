@@ -253,8 +253,8 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-famil
 (function(){
 "use strict";
 const BANNER={event:'Hackathon project',team:''}; /* set event and team text here; leave team empty to hide it */
-const VO_LEN=[7.2,7.18,10.63,18.94,15.53,8.88,7.61,20.02,7.44,4.66,6.58,5.98,5.54];
-const VOF=[1,2,3,13,14,4,5,6,7,8,10,11,12];
+const VO_LEN=[7.2,7.18,10.63,18.94,15.53,8.88,7.61,20.02,30.98,22.7,17.59,7.44,4.66,6.58,5.98,5.54];
+const VOF=[1,2,3,13,14,4,5,6,15,16,17,7,8,10,11,12];
 const $=s=>document.querySelector(s);
 const clamp=(x,a,b)=>Math.min(b===undefined?1:b,Math.max(a===undefined?0:a,x));
 const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
@@ -313,12 +313,23 @@ function buildRmcInternals(R){
   mesh(G.box,std(0x5a1519,{emissive:0xe5484d,emissiveIntensity:.35}),.16,.045,.07,.29,-.025,.41,g);
   R.lscLeds=[];for(let k=0;k<27;k++){const x=-.39+k*.0235;mesh(G.box,SILVER(),.019,.026,.05,x,-.004,.455,g);mesh(G.box,M.dark,.011,.012,.01,x,-.006,.481,g);const m=new THREE.Mesh(G.box,new THREE.MeshBasicMaterial({color:0x3b82f6}));m.scale.set(.012,.008,.008);m.position.set(x,.03,.474);g.add(m);R.lscLeds.push(m);}
   for(let k=0;k<5;k++)mesh(G.box,std(0xe8e4d8),.022,.016,.02,-.37+k*.03,-.034,.474,g);
-  [-.36,-.33].forEach(x=>mesh(G.box,std(0x33dd99,{emissive:0x0a3a22}),.008,.008,.006,x+.3+.4,-.034,.474,g));
+  R.stB=std(0x33dd99,{emissive:0x33dd99,emissiveIntensity:.6});R.stF=std(0x33dd99,{emissive:0x33dd99,emissiveIntensity:.6});
+  mesh(G.box,R.stB,.012,.012,.006,.34,-.034,.474,g);mesh(G.box,R.stF,.012,.012,.006,.37,-.034,.474,g);
+  for(let k=0;k<3;k++)mesh(G.box,std(0xff9f43,{emissive:0x6a3a08,emissiveIntensity:.5}),.022,.018,.02,-.2+k*.028,-.034,.474,g);
+  for(let k=0;k<4;k++)mesh(G.box,std(0xa78bfa,{emissive:0x3a2a6a,emissiveIntensity:.5}),.022,.018,.02,-.1+k*.028,-.034,.474,g);
+  mesh(G.box,SILVER(),.03,.012,.02,.04,-.034,.474,g);mesh(G.box,SILVER(),.022,.018,.02,.085,-.034,.474,g);mesh(G.box,std(0x6fd3c1,{emissive:0x1a4a44}),.022,.018,.02,.12,-.034,.474,g);
+  chip(g,'GbE\nswitch',.07,.012,.07,.31,-.042,.06,'#1a1d22');for(let k=0;k<3;k++)chip(g,'RS485',.04,.01,.03,-.08+k*.05,-.043,.08,'#1a1d22');
+  R.rmcFans=[];[-.24,-.1,.1,.24].forEach(x=>{mesh(G.box,M.dark,.12,.075,.03,x,-.02,-.468,g);const ring=mesh(G.cyl,std(0x3a4552,{metalness:.6}),.032,.034,.032,x,-.02,-.484,g);ring.rotation.x=Math.PI/2;
+    const bl=new THREE.Group();bl.position.set(x,-.02,-.503);g.add(bl);for(let j=0;j<3;j++){const b=mesh(G.box,std(0x8fa4b8,{metalness:.5}),.052,.012,.003,0,0,0,bl);b.rotation.z=j*Math.PI/3;}R.rmcFans.push(bl);});
+  mesh(G.box,std(0xb87333,{metalness:.8,roughness:.35,emissive:0x4a2a08,emissiveIntensity:.4}),.06,.06,.03,0,-.025,-.468,g);
+  [-.37,-.34].forEach(x=>{const m=mesh(G.cyl,std(0x2b3238,{metalness:.7}),.012,.03,.012,x,-.02,-.465,g);m.rotation.x=Math.PI/2;mesh(G.cyl,std(0x3ddc84,{emissive:0x1f6b3a}),.006,.032,.006,x,-.02,-.466,g).rotation.x=Math.PI/2;});
+  for(let k=0;k<4;k++){mesh(G.box,std(0xff9f43,{emissive:0x6a3a08,emissiveIntensity:.5}),.016,.016,.02,.31+(k%2)*.02,-.008-.02*Math.floor(k/2),-.46,g);mesh(G.box,std(0x5ec8ff,{emissive:0x1a3a55,emissiveIntensity:.5}),.014,.012,.02,.355+(k%2)*.018,-.008-.02*Math.floor(k/2),-.46,g);}
+  for(let k=0;k<2;k++)mesh(G.box,std(0xe8e4d8),.018,.012,.02,.33+k*.03,-.05,-.46,g);
   chip(g,'LPDDR',.07,.012,.05,-.2,-.042,-.24,'#1a1d22');chip(g,'LPDDR',.07,.012,.05,-.2,-.042,-.31,'#1a1d22');chip(g,'eMMC',.06,.012,.06,-.34,-.042,-.2,'#1a1d22');chip(g,'SPI\nflash',.045,.01,.035,.24,-.043,-.08,'#1a1d22');chip(g,'PHY',.05,.01,.05,-.33,-.043,.12,'#1a1d22');
   for(let k=0;k<4;k++)mesh(G.box,std(0x4a4f55,{metalness:.5}),.04,.03,.04,.1+k*.06,-.03,-.3,g);
   trace(g,0x8ba2b6,.16,.008,-.045,-.0435,-.08);trace(g,0x3b9cff,.006,.15,-.22,-.0435,.3);trace(g,0x3b9cff,.006,.17,-.22,-.0435,.09);
   trace(g,0xff9f43,.006,.15,.1,-.0435,.3);trace(g,0xff9f43,.006,.19,.1,-.0435,.08);trace(g,0xe5484d,.006,.455,.29,-.0435,.1475);trace(g,0xe5484d,.125,.006,.2275,-.0435,-.08);
-  R.rmcHalo=[null,halo(g,0x6fd3c1,.2,.05,.2,-.2,-.03,-.08),halo(g,0x6fd3c1,.18,.05,.18,.1,-.03,-.08),halo(g,0xf2b84b,.76,.05,.08,0,-.035,.2),halo(g,0x3b9cff,.4,.08,.1,-.18,-.02,.41),halo(g,0xff9f43,.19,.08,.1,.1,-.02,.41),halo(g,0xe5484d,.2,.08,.1,.29,-.02,.41),halo(g,0x3b82f6,.68,.05,.04,-.085,.03,.474),halo(g,0xe5484d,.68,.04,.07,-.085,-.004,.46),halo(g,0xe8e4d8,.16,.03,.04,-.31,-.034,.474),halo(g,0x6fd3c1,.36,.02,.36,-.24,-.04,-.24),halo(g,0x6fd3c1,.26,.05,.07,.19,-.03,-.3)];
+  R.rmcHalo=[null,halo(g,0x6fd3c1,.2,.05,.2,-.2,-.03,-.08),halo(g,0x6fd3c1,.18,.05,.18,.1,-.03,-.08),halo(g,0xf2b84b,.76,.05,.08,0,-.035,.2),halo(g,0x3b9cff,.4,.08,.1,-.18,-.02,.41),halo(g,0xff9f43,.19,.08,.1,.1,-.02,.41),halo(g,0xe5484d,.2,.08,.1,.29,-.02,.41),halo(g,0x3b82f6,.68,.05,.04,-.085,.03,.474),halo(g,0xe5484d,.68,.04,.07,-.085,-.004,.46),halo(g,0xe8e4d8,.16,.03,.04,-.31,-.034,.474),halo(g,0x6fd3c1,.36,.02,.36,-.24,-.04,-.24),halo(g,0x6fd3c1,.26,.05,.07,.19,-.03,-.3),halo(g,0xa78bfa,.22,.03,.04,-.1,-.034,.474),halo(g,0x6fd3c1,.12,.03,.04,.08,-.034,.474),halo(g,0x6fd3c1,.3,.03,.12,.1,-.04,.07),halo(g,0x8fa4c4,.64,.1,.05,0,-.02,-.475),halo(g,0x3ddc84,.07,.05,.05,-.355,-.02,-.47),halo(g,0xff9f43,.1,.07,.05,.345,-.025,-.47),halo(g,0xf2b84b,.09,.09,.05,0,-.025,-.475)];
   const P=[[[-.22,.375],[-.22,-.01]],[[.1,.375],[.1,-.015]],[[.29,.375],[.29,-.08],[.165,-.08]],[[-.125,-.08],[.035,-.08]]],cols=[0x3b9cff,0xff9f43,0xe5484d,0xffffff];
   R.rmcPaths=P;R.rmcPulses=[];P.forEach((p,k)=>{for(let j=0;j<2;j++){const m=new THREE.Mesh(G.sph,new THREE.MeshBasicMaterial({color:cols[k]}));m.scale.setScalar(.014);g.add(m);R.rmcPulses.push({m,k,j});}});
 }
@@ -385,6 +396,22 @@ function buildRack(full){
     R.hmCv=document.createElement('canvas');R.hmCv.width=320;R.hmCv.height=512;R.hmCx=R.hmCv.getContext('2d');R.hmTex=new THREE.CanvasTexture(R.hmCv);
     R.hmMat=new THREE.MeshBasicMaterial({map:R.hmTex,transparent:true,opacity:0,depthWrite:false});
     R.hm=new THREE.Mesh(new THREE.PlaneGeometry(.86,8*.17),R.hmMat);R.hm.position.set(0,(TY(0)+TY(7))/2,.495);R.hm.visible=false;g.add(R.hm);
+    R.cp=[];for(let i=0;i<8;i++){const m=std(0x3a2a10,{emissive:0xf2b84b,emissiveIntensity:0});mesh(G.box,m,.026,.012,.006,.25,TY(i)-.04,.474,g);R.cp.push(m);}
+    mesh(G.box,std(0x26303a,{metalness:.6}),.9,.02,.14,0,.05,.58,g);R.dripW=new THREE.MeshBasicMaterial({color:0x4aa8e8,transparent:true,opacity:0});mesh(G.box,R.dripW,.7,.004,.09,-.05,.062,.58,g);
+    R.dripS=std(0x3ddc84,{emissive:0x3ddc84,emissiveIntensity:.5});mesh(G.box,R.dripS,.06,.014,.05,.36,.066,.58,g);
+    R.floorS=std(0x3ddc84,{emissive:0x3ddc84,emissiveIntensity:.5});mesh(G.cyl,R.floorS,.045,.018,.045,.6,.01,.72,g);mesh(G.box,new THREE.MeshBasicMaterial({color:0x7a2a2e}),.006,.006,.2,.52,.006,.64,g);
+    R.mfS=std(0x3ddc84,{emissive:0x3ddc84,emissiveIntensity:.5});mesh(G.box,R.mfS,.05,.03,.02,-.34,.7,-.6,g);
+    const A=new THREE.Group();A.position.set(-.82,0,0);g.add(A);R.aalcG=A;A.visible=false;
+    R.aalcMat=std(0x1d2b36,{emissive:0x5ec8ff,emissiveIntensity:.25,emissiveMap:panelEm});
+    mesh(G.box,M.dark,.5,2.3,.9,0,1.17,0,A);mesh(G.box,R.aalcMat,.5,2.3,.02,0,1.17,.46,A);
+    R.aalcFans=[];[.55,1.15,1.75].forEach(y=>{const r=mesh(G.cyl,std(0x3a4552,{metalness:.6}),.19,.03,.19,0,y,.475,A);r.rotation.x=Math.PI/2;mesh(G.cyl,M.dark,.17,.032,.17,0,y,.476,A).rotation.x=Math.PI/2;
+      const bl=new THREE.Group();bl.position.set(0,y,.495);A.add(bl);for(let j=0;j<3;j++){const b=mesh(G.box,std(0x8fa4b8,{metalness:.5}),.3,.05,.008,0,0,0,bl);b.rotation.z=j*Math.PI/3;}R.aalcFans.push(bl);});
+    mesh(G.box,R.coldMat,.3,.035,.035,.28,.9,-.56,A);mesh(G.box,R.warmMat,.38,.035,.035,.32,1.0,-.5,A);
+    const F=new THREE.Group();g.add(F);R.flcG=F;F.visible=false;
+    mesh(G.cyl,R.coldMat,.024,.64,.024,-.38,.31,-.56,F);mesh(G.cyl,R.warmMat,.024,.64,.024,-.30,.31,-.56,F);
+    R.flcVm=std(0x3ddc84,{emissive:0x1f6b3a,emissiveIntensity:.6,metalness:.5});mesh(G.box,R.flcVm,.09,.08,.08,-.38,.3,-.56,F);R.flcH=mesh(G.box,std(0xd9dee3,{metalness:.6}),.15,.016,.024,-.38,.355,-.56,F);
+    R.flcMeter=std(0x0e2a33,{emissive:0x5ec8ff,emissiveIntensity:.6});mesh(G.box,M.dark,.08,.11,.06,-.28,.18,-.6,F);mesh(G.box,R.flcMeter,.06,.05,.004,-.28,.2,-.568,F);
+    R.flcBalls=[];for(let j=0;j<10;j++)R.flcBalls.push(mesh(G.sph,R.flowMat,.018,.018,.018,0,0,-.56,F));
     R.dropMat=new THREE.MeshBasicMaterial({color:0x6cc6ff});
     R.drops=[];for(let j=0;j<6;j++)R.drops.push(mesh(G.sph,R.dropMat,.02,.03,.02,0,0,0,g));
     R.puddleMat=new THREE.MeshBasicMaterial({color:0x4aa8e8,transparent:true,opacity:.55});
@@ -498,6 +525,72 @@ const CH=[
    R.forEach((r,i)=>{const on=p>=r[2],y=26+i*19;c.fillStyle=on?(i<1?BAD:TEAL):'#2a3947';c.beginPath();c.arc(15,y-4,4,0,7);c.fill();if(i<R.length-1){ln(c,15,y+1,15,y+14,on&&p>=R[i+1][2]?TEAL:'#2a3947',1.5);}tx(c,r[0],26,y,on?'#e7eef5':'#5f7283',9.5);tx(c,r[1],84,y,on?'#cbd7e2':'#4d5f6e',9.5);});
    const ok=p>=.6;tx(c,'Slow motion. Times are design targets.',10,140,'#5f7283',8.5);ln(c,10,147,330,147,'#22303d');tx(c,'Trays 1-3 and 5-8',10,163,MUTE,9.5);tx(c,'running, coolant flowing',120,163,GREEN,9.5);
    tx(c,'Tray 4',10,180,MUTE,9.5);tx(c,ok?'isolated: valve closed, power off':p>=.28?'leak detected':p>=.1?'dripping':'normal',120,180,ok?AMBER:p>=.1?BAD:GREEN,9.5);}},
+{nm:'Leak tiers',dur:33,hudT:'OCP leak tiers (RMC v1 rev 1.2, 7.2)',
+ camKeys:[[0,[3.3,2.3,4.8],[0,1.3,.2]],[.12,[3.0,2.1,4.3],[.1,1.35,.3]],[.3,[3.1,2.0,4.4],[.1,1.25,.3]],[.47,[2.9,1.6,4.1],[.05,.55,.35]],[.62,[2.9,1.6,4.1],[.05,.55,.35]],[.67,[2.8,1.8,4.1],[.3,.42,.55]],[.76,[2.8,1.8,4.1],[.3,.42,.55]],[.78,[3.2,2.1,4.6],[0,1.3,.2]],[1,[3.4,2.3,4.9],[0,1.35,.2]]],
+ title:'Four leak tiers, one configurable response table',
+ sum:'Each leak sensor maps to a logical group, and each group to a hardware response. The CPLD/FPGA state machine applies it; the table is configurable.',
+ bul:['Small leak (cold plate): report. Tray leak (tray base, NVSW): all trays standby, liquid cooling off. Rack leak (drip pan, manifold): DC off at PSU/BBU, liquid cooling off. Floor leak: report and inspect (OCP RMC v1 rev 1.2, 7.2).','Operational follow-up: swap tray without interruption, swap tray with interruption, diagnose or rack RMA, manual inspection.','Per-tray isolation, shown earlier, is this project\'s configured option for the tray tier.'],
+ steps:[[0,'Map','Every sensor maps to a group and a response'],[.1,'Small leak','Cold-plate sensor on tray 2: report only'],[.27,'Tray leak','Tray-base sensor on tray 5: all trays standby, cooling off'],[.45,'Rack leak','Drip-pan sensor: busbar power off at PSU/BBU, cooling off'],[.65,'Floor leak','Floor sensor: report, technician inspects'],[.78,'Configure','Responses are configurable: isolate one tray only']],
+ labels:()=>[L('Cold-plate sensor, tray 2: small leak',[.25,TY(1)-.04,.48],[.11,.27],0),L('Report only, tray 2 keeps running',[0,2.62,.3],[.19,.27]),
+  L('Tray-base sensor, tray 5: tray leak',[.42,TY(4)-.03,.3],[.28,.36],0),L('All trays to standby, liquid cooling off',[0,TY(7)+.12,.5],[.36,.45],0),
+  L('Drip-pan sensor: rack leak',[.36,.07,.6],[.47,.56],0),L('Busbar off at PSU/BBU, cooling off',[0,.42,.5],[.56,.65],0),
+  L('Floor sensor: floor leak',[.6,.02,.72],[.67,.73],0),L('Reported, technician dispatched',[.6,.3,.72],[.72,.78]),
+  L('Configured option: isolate tray 5 only',[.42,TY(4)-.03,.3],[.82,.97],0)],
+ apply(s,p,T){const rmcP=[.3,2.36,.47];
+   s.cp[1]=bump(.11,.27,p);trail(s,[[.25,TY(1)-.04,.48],[.446,TY(1)-.04,.4],[.446,2.36,.33],rmcP],p,.13,.19,'#ff5d5d',4);trail(s,[[0,2.4,.45],[0,2.5,.31],[0,3.0,.2]],p,.19,.26,'#3b9cff',3);s.alert[1]=.35*bump(.13,.27,p);
+   s.sensor[4]=bump(.28,.46,p);trail(s,[[.42,TY(4)-.03,.3],[.446,TY(4)-.03,.33],[.446,2.36,.33],rmcP],p,.29,.35,'#ff5d5d',4);s.alert[4]=bump(.29,.46,p);
+   const sb=bump(.36,.46,p),rk=bump(.55,.66,p),lc=Math.max(bump(.4,.46,p),bump(.53,.66,p));
+   s.dripW=bump(.46,.66,p);s.drip=bump(.47,.66,p);s.mf=.8*bump(.48,.66,p);trail(s,[[.36,.07,.58],[.446,.07,.5],[.446,2.36,.33],rmcP],p,.48,.54,'#ff5d5d',4);
+   for(let i=0;i<8;i++)s.power[i]=1-Math.max(sb,rk);s.bb=1-rk;s.shelf=.35*(1-rk);s.flow=1-lc;s.cdu=.35*(1-lc);for(let i=0;i<8;i++)s.valve[i]=1-lc;
+   s.puddle=.16*bump(.66,.78,p);s.floorS=bump(.68,.78,p);trail(s,[[.6,.02,.72],[.52,.01,.6],[.446,.1,.5],[.446,2.36,.33],rmcP],p,.69,.73,'#ff5d5d',4);trail(s,[[0,2.4,.45],[0,2.5,.31],[0,3.0,.2]],p,.72,.78,'#3b9cff',3);
+   s.cloud=Math.max(bump(.18,.28,p),bump(.71,.8,p));s.sw=s.cloud;
+   const iso=bump(.82,.98,p);s.sensor[4]=Math.max(s.sensor[4],iso);s.valve[4]=Math.min(s.valve[4],1-iso);s.power[4]=Math.min(s.power[4],1-iso);s.alert[4]=Math.max(s.alert[4],iso);
+   s.rmc=.6+.8*Math.max(bump(.17,.22,p),bump(.34,.4,p),bump(.53,.58,p),bump(.72,.76,p));s.bus=[.1,.1+.4*s.rmc*.5,.1];},
+ hud(c,p){const rows=[['Cold plate','Small leak','Report','swap tray, no interrupt',.1,.27],['Tray base, NVSW','Tray leak','Standby, LC off','swap tray, interrupt',.27,.45],['Drip pan, MF','Rack leak','DC off, LC off','diagnose / rack RMA',.45,.65],['Floor','Floor leak','Report','manual inspection',.65,.78]];
+   tx(c,'SENSOR',10,22,MUTE,8.5);tx(c,'GROUP',128,22,MUTE,8.5);tx(c,'HW RESPONSE',214,22,MUTE,8.5);ln(c,10,27,330,27,'#22303d');
+   rows.forEach((r,i)=>{const y=46+i*31,on=p>=r[4]&&p<r[5],done=p>=r[5];c.fillStyle=on?TEAL:'#2a3947';c.fillRect(10,y-10,3,24);
+     tx(c,r[0],18,y,on?BAD:'#cbd7e2',9.5);tx(c,'\u2192',114,y,MUTE,9.5);tx(c,r[1],128,y,on?AMBER:'#cbd7e2',9.5);tx(c,'\u2192',200,y,MUTE,9.5);tx(c,r[2],214,y,on?TEAL:'#cbd7e2',9.5);tx(c,r[3],128,y+11,on?'#9fb2c4':'#4d5f6e',8);});
+   tx(c,p>=.78?'Configured option: isolate only the leaking tray':'Mapping and responses are configurable',10,180,p>=.78?TEAL:MUTE,9);}},
+{nm:'Liquid cooling',dur:24,hudT:'Cooling control (illustrative values)',
+ camKeys:[[0,[-1.4,2.5,5.0],[-.3,1.3,0]],[.12,[-2.9,2.2,4.6],[-.45,1.25,0]],[.44,[-2.9,2.2,4.6],[-.45,1.25,0]],[.54,[-2.1,1.4,-2.9],[-.3,.55,-.5]],[.78,[-2.1,1.4,-2.9],[-.3,.55,-.5]],[.86,[2.3,1.3,3.4],[0,.6,.2]],[1,[2.5,1.5,3.7],[0,.8,.2]]],
+ title:'Liquid cooling control: AALC and facility water',
+ sum:'The RMC controls an air-assisted liquid cooling (AALC) unit over GPIO and Modbus, or facility liquid cooling (FLC) valves and meters, and talks Modbus to the power shelf.',
+ bul:['AALC: 4 GPIO RJ45 ports plus Modbus RTU RS-485 (OCP RMC v1 rev 1.2, 7.1).','FLC: 2 M12 valve GPIO ports with feedback, and 4 RJ14 RS-485 meter ports (7.1, 7.4).','Modbus RTU: 3 front and 4 rear RJ45 ports for AALC, PSU and BBU devices.'],
+ steps:[[0,'Cooling','The RMC controls whichever cooling the rack uses'],[.12,'AALC','Air-assisted liquid cooling unit beside the rack'],[.35,'GPIO','4 GPIO ports: enable, status and alarms'],[.43,'Modbus','Modbus RTU: pump and fan speed, temperatures'],[.48,'Facility','Facility liquid cooling: valves and meters at the rear'],[.6,'Valves','2 M12 ports drive and read back the valves'],[.73,'Meters','4 RJ14 RS-485 ports read the flow meters'],[.8,'PSU / BBU','Modbus also reaches the power shelf and batteries']],
+ labels:()=>[L('AALC: air-assisted liquid cooling unit',[-.82,2.36,.47],[.12,.46]),L('4 AALC GPIO ports',[-.45,2.4,.3],[.34,.42]),L('Modbus RTU, RS-485',[-.62,2.2,.3],[.42,.47]),
+  L('Facility water from the floor',[-.34,.08,-.56],[.5,.6]),L('Facility valve (M12 GPIO)',[-.38,.36,-.56],[.6,.72],0),L('Flow meter (RJ14 RS-485)',[-.28,.24,-.6],[.72,.79]),L('Power shelf and BBUs on Modbus',[.4,.4,.5],[.84,.97])],
+ apply(s,p,T){s.aalc=sm(.08,.14,p)*(1-sm(.46,.5,p));s.flc=sm(.48,.53,p);s.aalcFan=.35+.6*sm(.43,.47,p);
+   trail(s,[[-.3,2.36,.3],[-.5,2.36,.3],[-.62,2.25,.3]],p,.33,.42,'#a78bfa',4);
+   if(p>.42&&p<.48)for(let k=0;k<3;k++){const u=fr(T*.8+k/3);s.packets.push({a:k%2?[-.62,2.2,.3]:[-.3,2.36,.3],b:k%2?[-.3,2.36,.3]:[-.62,2.2,.3],u,col:'#ff9f43'});}
+   trail(s,[[-.2,2.36,-.45],[-.2,2.36,-.68],[-.38,2.3,-.68],[-.38,.4,-.62]],p,.6,.68,'#3ddc84',4);s.flcV=.4+.6*sm(.66,.7,p);s.flcFlow=s.flcV;s.flow=.6+.6*s.flcV*(p>.5?1:0);
+   trail(s,[[-.28,.2,-.62],[-.2,.4,-.68],[-.2,2.36,-.68],[-.2,2.36,-.45]],p,.72,.79,'#ff9f43',4);
+   trail(s,[[.3,2.36,.47],[.446,2.3,.5],[.446,.3,.5],[.4,.24,.5]],p,.8,.88,'#ff9f43',4);s.shelf=.35+.6*bump(.84,.97,p);s.bus=[.1,.1,.15+.8*Math.max(bump(.4,.5,p),bump(.7,.95,p))];s.rmc=.8;s.pump=0;},
+ hud(c,p){const a=p<.48,r=(x,y,k,v,col)=>{tx(c,k,x,y,MUTE,9);tx(c,v,x,y+16,col||'#e7eef5',13);};
+   if(a){const f=.35+.6*sm(.43,.47,p);tx(c,'AALC unit',10,24,TEAL,10);r(10,48,'pump',Math.round(40+50*f)+' %');r(120,48,'fans',Math.round(100*f)+' %');r(230,48,'supply',(31-3*sm(.45,.48,p)).toFixed(1)+' \u00b0C');
+     tx(c,'Link: 4 GPIO (enable, status, alarm)',10,100,p>=.34?'#cbd7e2':'#4d5f6e',9.5);tx(c,'      + Modbus RTU RS-485 (speeds, temps)',10,116,p>=.42?'#cbd7e2':'#4d5f6e',9.5);}
+   else{const v=.4+.6*sm(.66,.7,p);tx(c,'Facility liquid cooling',10,24,TEAL,10);r(10,48,'valve',Math.round(100*v)+' % open');r(120,48,'flow',Math.round(60+90*v)+' L/min');r(230,48,'\u0394p',Math.round(70+40*v)+' kPa');
+     tx(c,'RMC_M12_P24V_PWR_W',10,100,MUTE,9);tx(c,(3.2+2.6*bump(.6,.72,p)).toFixed(1)+' W',300,100,'#cbd7e2',9.5,'right');tx(c,'RMC_RJ14_P24V_PWR_W',10,116,MUTE,9);tx(c,(1.1+.3*Math.sin(p*40)).toFixed(1)+' W',300,116,'#cbd7e2',9.5,'right');
+     tx(c,'PSU / BBU over Modbus: '+(p>=.84?'online, 0 faults':'...'),10,140,p>=.84?GREEN:'#4d5f6e',9.5);}
+   tx(c,'Sensor names from OCP RMC v1 rev 1.2, 12.3',10,180,MUTE,8.5);}},
+{nm:'Without the BMC',dur:19,hudT:'BMC and FPGA, side by side',
+ camKeys:[[0,[1.1,2.7,1.75],[.05,2.34,.46]],[.34,[1.1,2.7,1.75],[.05,2.34,.46]],[.42,[2.4,2.1,3.1],[.2,1.75,.3]],[.6,[2.4,2.1,3.1],[.2,1.75,.3]],[.65,[2.5,2.1,-2.7],[-.25,1.85,-.45]],[.72,[2.5,2.1,-2.7],[-.25,1.85,-.45]],[.78,[1.8,2.8,3.0],[0,2.2,.3]],[1,[2.1,2.9,3.4],[0,2.1,.2]]],
+ title:'Safety logic that does not wait for the BMC',
+ sum:'The FPGA state machine handles leaks and power state on its own, even while the BMC reboots. The BMC reads the time-stamped event when it is back.',
+ bul:['OCP RMC v1 rev 1.2, 7.2: the CPLD operates independently of the BMC and can act regardless of BMC state. This design uses the MachXO5-T FPGA for that role.','The RMC is air-cooled and runs on rack standby power, so it stays available while the busbar is powered (7.6, 8.1).'],
+ steps:[[0,'Normal','BMC and FPGA both running'],[.17,'BMC reboot','The i.MX95 restarts for a firmware update'],[.4,'Leak','Tray 6 sensor trips'],[.48,'FPGA acts','The FPGA handles it alone, in hardware'],[.62,'Isolate','Tray 6 off, valve closed'],[.73,'BMC back','The BMC returns and reads the event'],[.82,'Report','Time-stamped event sent to the DCIM']],
+ labels:()=>[L('BMC status: rebooting',[.34,-.034,.48],[.17,.4],0,'rmc'),L('FPGA status: running',[.37,-.034,.48],[.08,.17],0,'rmc'),L('Tray 6 leak sensor trips',[.42,TY(5)-.03,.3],[.41,.6],0),L('FPGA: power off, close valve',[.446,2.1,.32],[.48,.6]),L('Tray 6 valve closed',[-.38,TY(5)+.06,-.5],[.66,.73],0),L('BMC back: reads the event log',[.34,-.034,.48],[.76,.84],0,'rmc'),L('Event reported to the DCIM',[0,2.62,.3],[.84,.97])],
+ apply(s,p,T){const K=5,y=TY(K);s.bmc=1-bump(.17,.77,p);s.fpga=bump(.47,.6,p);s.rmc=.45+.4*s.bmc+.6*s.fpga;
+   s.sensor[K]=sm(.4,.42,p);s.alert[K]=sm(.47,.5,p);trail(s,[[.42,y-.03,.3],[.446,y-.03,.33],[.446,2.36,.33],[.3,2.36,.47]],p,.42,.5,'#ff5d5d',4);
+   trail(s,[[0,2.36,-.42],[-.38,2.36,-.5],[-.38,y+.02,-.5]],p,.56,.64,'#5eead4',4);s.valve[K]=1-sm(.64,.67,p);s.power[K]=1-sm(.6,.63,p);
+   trail(s,[[0,2.4,.45],[0,2.5,.31],[0,3.0,.2]],p,.84,.94,'#3b9cff',3);s.cloud=bump(.84,.98,p);s.sw=bump(.84,.94,p);s.bus=[.08,.08+.4*bump(.42,.66,p),.08];},
+ hud(c,p){const x0=74,x1=330,X=u=>x0+(x1-x0)*u;tx(c,'i.MX95 BMC',10,46,MUTE,9);tx(c,'MachXO5-T',10,96,MUTE,9);tx(c,'FPGA',10,107,MUTE,9);
+   c.fillStyle='#22303d';c.fillRect(x0,36,x1-x0,14);c.fillRect(x0,86,x1-x0,14);
+   const pp=Math.min(p,1);c.fillStyle=TEAL;c.fillRect(x0,36,(X(Math.min(pp,.17))-x0),14);if(pp>.17){c.fillStyle='#4d5f6e';c.fillRect(X(.17),36,X(Math.min(pp,.77))-X(.17),14);tx(c,'rebooting',X(.47),47,'#0b1218',9,'center');}
+   if(pp>.77){c.fillStyle=TEAL;c.fillRect(X(.77),36,X(pp)-X(.77),14);}
+   c.fillStyle=TEAL;c.fillRect(x0,86,X(pp)-x0,14);if(pp>.4){c.fillStyle=BAD;c.fillRect(X(.4),82,3,22);}if(pp>.47){c.fillStyle=AMBER;c.fillRect(X(.47),86,X(Math.min(pp,.6))-X(.47),14);tx(c,'act',X(.535),97,'#0b1218',9,'center');}
+   ln(c,X(pp),30,X(pp),110,'#e7eef5',1);
+   const ev=[[.4,'leak sensor, tray 6',BAD],[.48,'FPGA: tray 6 off, valve closed (< 1 ms)',AMBER],[.77,'BMC up: reads the time-stamped event',TEAL],[.84,'Redfish event to the DCIM',TEAL]];
+   ev.forEach((e,i)=>{c.globalAlpha=sm(e[0],e[0]+.03,p);tx(c,e[1],10,132+i*14,e[2],9);});c.globalAlpha=1;}},
 {nm:'Power',dur:10,hudT:'Rack power and cap (time not to scale)',
  cam:[[-2.4,1.3,4.0],[-.6,1.1,3.3],[0,.7,.2],[0,.7,.2]],
  steps:[[0,'Normal','Rack power is below the cap'],[.34,'Spike','An AI load spike pushes the shelf toward the cap'],[.365,'Detect','The FPGA sees the threshold crossing in hardware'],[.39,'Throttle','THROTTLE# goes out on the sideband to the trays'],[.56,'Recover','Power drops back under the cap; the event is logged']],
@@ -599,7 +692,7 @@ const CH_TRAY3D={nm:'Inside a tray',dur:20,hudT:'Parts of an Active Track',
   L('Leak sensors: cold plates and tray base',[.05,-.05,-.11],TW(6),0,'tray'),L('Leak sensing and control cable to the RMC',[.16,0,.41],TW(7),0,'tray')],
  apply(s,p,T){const back=sm(.92,.99,p);s.trSlide=sm(.03,.16,p)*(1-back);s.trOut=sm(.13,.34,p)*(1-back);s.trLid=sm(.32,.44,p)*(1-sm(.88,.95,p));s.trFocus=focusIdx(p,TF0,TFW,8);s.trPulse=sm(.42,.48,p)*(1-sm(.9,.94,p));s.rmc=.5;},
  hud(c,p){const f=focusIdx(p,TF0,TFW,8);rowsList(c,['LATU-DCSCM card (BMC + FPGA)','Host CPU and memory, cold plate','GPU / PCIe accelerators','OOB Ethernet to the switch','Hardware sideband connector','Intra-tray links','Leak sensors (cold plates, tray base)','Leak sensing and control cable'],f<0?-1:f-1,30,18.5);tx(c,'Schematic layout, parts positions illustrative',10,186,MUTE,8.5);}};
-CH.unshift(CH.pop());CH.splice(3,0,CH_RMC3D,CH_TRAY3D);[8,7,11,24,20,8,8,22,9,12,9,8,8].forEach((d,i)=>{CH[i].dur=Math.max(d,Math.ceil(VO_LEN[i]+.9));});
+CH.unshift(CH.pop());CH.splice(3,0,CH_RMC3D,CH_TRAY3D);[8,7,11,24,20,8,8,22,33,24,19,9,12,9,8,8].forEach((d,i)=>{CH[i].dur=Math.max(d,Math.ceil(VO_LEN[i]+.9));});
 /* ---------- timeline ---------- */
 const starts=[];let total=0;CH.forEach(c=>{starts.push(total);total+=c.dur;});
 let T=0,playing=false,started=false,voiceOn=true,speed=1,cur=-1;
@@ -673,10 +766,18 @@ const RMC_PARTS=[['i.MX95 SoC','Runs OpenBMC. Receives data from the FPGA over F
  ['Hardware sideband','PRSNT#, PWR_EN, BMC_RST#, ALERT# and THROTTLE# to every tray.'],
  ['27 leak LEDs','One per tray. Blue: no leak. Amber: leak detected. Off: no tray present (OCP RMC v1 rev 1.2, 7.5).'],
  ['27 leak sensing and control ports','One RJ45 cable per tray carries that tray\'s leak signal and its power control (section 7.1).'],
- ['5 rack leak sensor ports','Four-pin ports for leak sensors at the drip tray and the manifolds (section 7.1).'],
+ ['5 rack leak sensor ports','Four-pin ports for rack-level leak sensors at the drip tray and the manifolds: 3 on the front and 2 on the rear (sections 7.1, 7.4).'],
  ['Memory and storage (typical)','LPDDR memory and eMMC for the i.MX95, and SPI flash for the FPGA configuration.'],
- ['Power regulators (typical)','Convert the incoming supply into the voltages each chip needs.']];
-const RMC_PTS=[[-.2,0,-.08],[.1,0,-.08],[0,0,.2],[-.18,0,.41],[.1,0,.41],[.29,0,.41],[-.085,.04,.47],[-.085,0,.47],[-.31,-.034,.47],[-.24,0,-.24],[.19,0,-.3]];
+ ['Power regulators (typical)','Convert the incoming supply into the voltages each chip needs.'],
+ ['Modbus RTU and AALC ports','3 Modbus RTU RS-485 RJ45 ports for AALC, PSU and BBU devices, and 4 AALC GPIO RJ45 ports to control and monitor air-assisted liquid cooling (section 7.1).'],
+ ['Management ports','10GBASE-T SFP+ and 1000BASE-T RJ45 through the onboard Ethernet switch, plus the 1000BASE-T port of the management card (section 7.1).'],
+ ['Ethernet switch and RS-485 bridges','A managed Ethernet switch joins the BMC (RMII) to the management ports; USB-to-RS485 bridges serve the Modbus and meter ports. The OCP reference uses a Marvell 88E6393X (section 7.1).'],
+ ['4 fan modules (rear)','Hot-swappable with N+1 redundancy. The RMC is air-cooled only, so it never depends on the liquid it controls (sections 7.6, 9.1).'],
+ ['2 FLC valve M12 ports (rear)','GPIO control and feedback for facility liquid cooling valves (section 7.1). Telemetry: RMC_M12_P24V_PWR_W.'],
+ ['Rear Modbus, meter and leak ports','4 Modbus RTU RJ45, 4 FLC meter RS-485 RJ14 (RMC_RJ14_P24V_PWR_W) and 2 rack leak sensor ports (section 7.4).'],
+ ['Busbar power input (rear)','51 V ORv3 HPR busbar, 46 to 52 V. The RMC runs on standby power: about 200 W typical, 350 W maximum (sections 8.1, 8.2). Telemetry: RMC_HSC_PWR_W (LTC4287).']];
+const RMC_PTS=[[-.2,0,-.08],[.1,0,-.08],[0,0,.2],[-.18,0,.41],[.1,0,.41],[.29,0,.41],[-.085,.04,.47],[-.085,0,.47],[-.31,-.034,.47],[-.24,0,-.24],[.19,0,-.3],[-.1,-.03,.48],[.08,-.03,.48],[.1,-.03,.07],[-.17,.02,-.49],[-.355,.0,-.48],[.345,.0,-.48],[0,.01,-.49]];
+const RMC_FRONT=[7,8,9,12,13],RMC_REAR=[15,16,17,18];
 const TRAY_PARTS=[['LATU-DCSCM card','Management card: an i.MX95 BMC and a MachXO5-T FPGA look after this tray independently of the host.'],
  ['Host CPU and memory','The server\'s main compute, cooled by a liquid cold plate.'],
  ['GPU / PCIe accelerators','Run the AI workloads; the main source of power and heat in the tray.'],
@@ -696,7 +797,7 @@ function openInspect(t){hideTip();if(insp&&!insp.closing&&insp.kind===t.kind&&in
   insp={kind:t.kind,i:t.i,q:insp&&insp.kind===t.kind&&t.kind==='rmc'?insp.q:0,focus:-1,face:0,closing:false};
   const P=t.kind==='rmc'?RMC_PARTS:TRAY_PARTS;
   $('#inspT').textContent=t.kind==='rmc'?'Rack Management Controller':'Server tray '+(t.i+1)+' (Active Track)';
-  $('#inspS').textContent=t.kind==='rmc'?'i.MX95 + MachXO5-T, top of the rack. Pick a part:':'LATU-DCSCM, host and accelerators. All trays share this design. Pick a part:';
+  $('#inspS').textContent=t.kind==='rmc'?'i.MX95 + MachXO5-T, top of the rack (OCP RMC v1 rev 1.2). Pick a part:':'LATU-DCSCM, host and accelerators. All trays share this design. Pick a part:';
   $('#inspL').innerHTML=P.map((x,k)=>'<button type="button" data-k="'+(k+1)+'">'+x[0]+'</button>').join('');
   $('#inspD').textContent='';$('#insp').classList.add('show');$('#steps').classList.add('none');$('#app').classList.add('inspecting');
   $('#stTitle').innerHTML='<b>LIVE</b>Exploring: '+$('#inspT').textContent;labelsEl.innerHTML='';activeLabels=[];setFocus(1);}
@@ -708,7 +809,7 @@ function closeInspect(resume){if(!insp||insp.closing)return;insp.closing=true;in
 function applyInspect(s,dt){const I=insp;I.q=clamp(I.q+(I.closing?-1:1)*dt/1.3);const q=I.q;
   if(I.closing&&q<=0){insp=null;camera.clearViewOffset();camera.updateProjectionMatrix();$('#app').classList.remove('inspecting');const k=cur;cur=-1;enter(k);playing=I.resume?wasPlaying:false;setIcon();return false;}
   s.rmc=.8;s.bus=[.1,.1,.1];
-  if(I.kind==='rmc'){const fT=(I.focus>=7&&I.focus<=9&&q>.95)?1:0;I.face+=(fT-I.face)*Math.min(1,dt*3);
+  if(I.kind==='rmc'){const rr=RMC_REAR.includes(I.focus),fT=((RMC_FRONT.includes(I.focus)||rr)&&q>.95)?1:0;I.face+=(fT-I.face)*Math.min(1,dt*3);I.rear=(I.rear||0)+((rr?1:0)-(I.rear||0))*Math.min(1,dt*2.5);s.rmcRear=I.rear;
     s.rmcSlide=sm(0,.3,q);s.rmcOut=sm(.2,.75,q);s.rmcLid=sm(.65,1,q);s.rmcFocus=q>.95?I.focus:-1;s.rmcPulse=sm(.8,1,q);s.rmcFace=I.face*sm(.9,1,q);}
   else{s.trIdx=I.i;s.trSlide=sm(0,.3,q);s.trOut=sm(.2,.75,q);s.trLid=sm(.65,1,q);s.trFocus=q>.95?I.focus:-1;s.trPulse=sm(.8,1,q);}
   return true;}
@@ -744,7 +845,7 @@ function hideTip(){clearTimeout(tipTO);$('#tip360').classList.remove('show');}
 showTip(10000);
 
 /* ---------- scene painting ---------- */
-function newState(){return{heat:Array(8).fill(.28),power:Array(8).fill(1),alert:Array(8).fill(0),bus:[.12,.12,.12],flow:1,leak:0,puddle:0,bb:1,rmc:.45,shelf:.35,cdu:.35,sw:0,tg:1,pump:0,pumpGlow:0,cloud:0,shield:0,fleet:0,eco:0,packets:[],sensor:Array(8).fill(0),valve:Array(8).fill(1),rmcSlide:0,rmcOut:0,rmcLid:0,rmcFocus:-1,rmcPulse:0,trSlide:0,trOut:0,trLid:0,trFocus:-1,trPulse:0};}
+function newState(){return{heat:Array(8).fill(.28),power:Array(8).fill(1),alert:Array(8).fill(0),bus:[.12,.12,.12],flow:1,leak:0,puddle:0,bb:1,rmc:.45,shelf:.35,cdu:.35,sw:0,tg:1,pump:0,pumpGlow:0,cloud:0,shield:0,fleet:0,eco:0,packets:[],sensor:Array(8).fill(0),valve:Array(8).fill(1),rmcSlide:0,rmcOut:0,rmcLid:0,rmcFocus:-1,rmcPulse:0,rmcRear:0,cp:Array(8).fill(0),drip:0,dripW:0,floorS:0,mf:0,aalc:0,aalcFan:.35,flc:0,flcV:.4,flcFlow:.4,bmc:1,fpga:0,trSlide:0,trOut:0,trLid:0,trFocus:-1,trPulse:0};}
 function pathAt(P,u){let L=0,seg=[];for(let i=1;i<P.length;i++){const l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);seg.push(l);L+=l;}let d=u*L;for(let i=0;i<seg.length;i++){if(d<=seg[i]||i===seg.length-1){const t=seg[i]?Math.min(1,d/seg[i]):0;return[lerp(P[i][0],P[i+1][0],t),lerp(P[i][1],P[i+1][1],t)];}d-=seg[i];}return P[0];}
 const HMP=[[0,[30,58,138]],[.25,[14,165,233]],[.5,[34,197,94]],[.7,[250,204,21]],[.85,[249,115,22]],[1,[239,68,68]]];
 function heatRGB(v){v=clamp(v);for(let i=1;i<HMP.length;i++){if(v<=HMP[i][0]){const a=HMP[i-1],b=HMP[i],t=(v-a[0])/(b[0]-a[0]);return a[1].map((c,k)=>Math.round(c+(b[1][k]-c)*t));}}return HMP[HMP.length-1][1];}
@@ -759,7 +860,7 @@ function paintHeatmap(s,T){const R=hero,a=s.heatmap||0;R.hm.visible=a>.01;$('#ts
   R.hmTex.needsUpdate=true;}
 function paintDetail(s,T){
   const rg=hero.rmcG,o=s.rmcOut,sl=s.rmcSlide;
-  rg.position.set(0,2.36+.54*o,lerp(0,.8,sl)+.9*o);rg.scale.setScalar(1+1.6*o);const fc=s.rmcFace||0;rg.rotation.x=lerp(.7*o,-.08,fc);rg.rotation.y=0;rg.scale.setScalar(lerp(1+1.6*o,2.05,fc));rg.position.y+=.1*fc;rg.position.z-=.15*fc;
+  rg.position.set(0,2.36+.54*o,lerp(0,.8,sl)+.9*o);rg.scale.setScalar(1+1.6*o);const fc=s.rmcFace||0;rg.rotation.x=lerp(.7*o,-.08,fc)*(1-2*(s.rmcRear||0)*fc);rg.rotation.y=Math.PI*(s.rmcRear||0);rg.scale.setScalar(lerp(1+1.6*o,2.05,fc));rg.position.y+=.1*fc;rg.position.z-=.15*fc;
   hero.rmcLid.position.y=hero.rmcLid.userData.y+.14*s.rmcLid;hero.rmcLidMat.opacity=1-.93*s.rmcLid;hero.rmcLid.visible=s.rmcLid<.97;
   hero.lscLeds.forEach((m,k)=>{m.material.color.setHex(k>=8?0x0b0f14:(s.alert[7-k]>.5?0xf2b84b:0x3b82f6));});
   hero.rmcHalo.forEach((h,k)=>{if(h)h.material.opacity=s.rmcFocus===k?.28+.2*Math.sin(T*7):0;});
@@ -787,6 +888,16 @@ function paint(s,T,dt){
   hero.valves.forEach((v,i)=>{const c=1-s.valve[i];v.vm.color.setRGB(lerp(.24,1,c),lerp(.86,.36,c),lerp(.52,.36,c));v.vm.emissive.copy(v.vm.color);v.vm.emissiveIntensity=.3+.5*c;v.hd.rotation.y=c*Math.PI/2;
     v.fl.visible=s.valve[i]>.5&&s.flow>.1;if(v.fl.visible)v.fl.position.z=-.57+.13*fr(flowPh*2.2+i*.13);});
   hero.drops.forEach((m,j)=>{const y0=TY(3)-.07;if(s.drops){const q=s.drops[j];m.visible=q!=null&&q>=0&&q<1;if(m.visible){m.position.set(.37,y0-q*q*(y0-.02),.5);m.scale.set(.024,.036,.024);}return;}const ph=fr(pulsePh*1.6+j/6);m.visible=s.leak>.02;m.position.set(.4+.015*Math.sin(j),y0-ph*(y0-.02),.42);m.scale.set(.018*s.leak+.004,.03*s.leak+.004,.018*s.leak+.004);});
+  const bl=k=>.55+.45*Math.sin(T*12+k);
+  hero.cp.forEach((m,i)=>{m.emissiveIntensity=1.4*s.cp[i]*bl(i);});
+  const sens=(m,t)=>{m.color.setRGB(lerp(.24,1,t),lerp(.86,.36,t),lerp(.52,.36,t));m.emissive.copy(m.color);m.emissiveIntensity=.4+.9*t*(t>.5?bl(1):1);};
+  sens(hero.dripS,s.drip);sens(hero.floorS,s.floorS);sens(hero.mfS,s.mf);hero.dripW.opacity=.7*s.dripW;
+  hero.aalcG.visible=s.aalc>.01;if(hero.aalcG.visible){hero.aalcG.scale.set(1,Math.max(.01,s.aalc),1);hero.aalcFans.forEach((f,k)=>f.rotation.z+=dt*(2+18*s.aalcFan));hero.aalcMat.emissiveIntensity=.2+.6*s.aalcFan;}
+  hero.flcG.visible=s.flc>.01;if(hero.flcG.visible){hero.flcG.scale.set(1,Math.max(.01,s.flc),1);hero.flcH.rotation.y=(1-s.flcV)*Math.PI/2;hero.flcVm.color.setRGB(lerp(1,.24,s.flcV),lerp(.36,.86,s.flcV),lerp(.36,.52,s.flcV));hero.flcVm.emissive.copy(hero.flcVm.color);
+    hero.flcMeter.emissiveIntensity=.4+.4*Math.sin(T*6);hero.flcBalls.forEach((m,j)=>{const up=j<5,u=fr(wall*.4*(.2+s.flcFlow)+(j%5)/5);m.position.set(up?-.38:-.30,up?u*.62:.62-u*.62,-.56);});}
+  hero.rmcFans.forEach(f=>f.rotation.z+=dt*14);
+  const bb=s.bmc;hero.stB.color.setRGB(bb>.5?.2:1,bb>.5?.87:.62*bl(2),bb>.5?.6:.1);hero.stB.emissive.copy(hero.stB.color);
+  const fa=s.fpga;hero.stF.color.setRGB(fa>.5?1:.2,fa>.5?.3:.87,fa>.5?.3:.6);hero.stF.emissive.copy(hero.stF.color);hero.stF.emissiveIntensity=.6+.8*fa;
   hero.puddle.visible=s.puddle>.01;hero.puddle.scale.setScalar(.03+.55*s.puddle);
   hero.cloud.visible=s.cloud>.01;hero.cloud.scale.setScalar(Math.max(.01,s.cloud));hero.cloud.rotation.y=T*.5;
   hero.shieldMat.opacity=s.shield;hero.shield.scale.setScalar(.8+.7*s.shield);
