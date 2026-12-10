@@ -257,7 +257,7 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-famil
 (function(){
 "use strict";
 const BANNER={event:'Hackathon project',team:''}; /* set event and team text here; leave team empty to hide it */
-const VO_LEN=[13.97,7.2,7.18,10.63,18.94,15.53,8.88,7.61,20.02,30.98,22.78,17.59,7.44,4.66,6.58,5.98,5.54];
+const VO_LEN=[5.64,3.94,3.46,6.31,13.27,8.35,5.69,5.54,9.38,10.99,8.78,5.23,5.04,4.3,4.63,3.7,3.89];
 const VOF=[18,1,2,3,13,14,4,5,6,15,16,17,7,8,10,11,12];
 const $=s=>document.querySelector(s);
 const clamp=(x,a,b)=>Math.min(b===undefined?1:b,Math.max(a===undefined?0:a,x));
@@ -660,7 +660,7 @@ const CH=[
  title:'Leak response: detect, signal, isolate',
  sum:'A leak in one tray is caught by that tray\'s own sensor within three or four drops. In milliseconds the RMC closes that tray\'s coolant valve and powers it off, while every other server keeps running.',
  bul:['Each tray has a side leak sensor, its own leak sensing and control cable to the RMC, and its own coolant valve on the rear manifold.','Per-tray valve isolation is shown as this project\'s design. OCP RMC v1 rev 1.2 defines the escalation tiers: tray, rack (cut PSU/BBU power) and floor.','More sensors sit at the drip tray, the manifolds and the floor (sections 7.1 to 7.5).'],
- steps:[[0,'Monitor','Every tray has its own leak sensor and its own coolant valve'],[.08,'Leak','Coolant drips inside tray 4 (shown in slow motion)'],[.28,'Detect','The side sensor trips within 3 to 4 drops'],[.36,'Signal','In milliseconds, the signal reaches the RMC on tray 4\'s own cable'],[.46,'Decide','RMC rule: leak in tray 4, so isolate tray 4 only'],[.49,'Close valve','The RMC closes the coolant valve for tray 4'],[.6,'Isolate','Tray 4 powers off; the leak stopped at a few drops'],[.76,'Report','Event logged with a hardware timestamp and sent to the DCIM']],
+ steps:[[0,'Monitor','Every tray has its own leak sensor and its own coolant valve'],[.08,'Leak','Coolant drips inside tray 4'],[.28,'Detect','The side sensor trips within 3 to 4 drops'],[.36,'Signal','In milliseconds, the signal reaches the RMC on tray 4\'s own cable'],[.46,'Decide','RMC rule: leak in tray 4, so isolate tray 4 only'],[.49,'Close valve','The RMC closes the coolant valve for tray 4'],[.6,'Isolate','Tray 4 powers off; the leak stopped at a few drops'],[.76,'Report','Event logged with a hardware timestamp and sent to the DCIM']],
  labels:()=>[L('Leak sensors',[.42,TY(5),.3],[0,.1]),L('Leak',[.37,TY(3)-.07,.5],[.09,.28],0,null,'leak'),L('Sensor trips',[.42,TY(3)-.03,.3],[.28,.37],0,null,'warn'),L('< 1 ms',[.446,2.05,.32],[.36,.45]),L('Isolate tray 4',[0,2.46,.5],[.45,.51]),L('Valve closed',[-.38,TY(3)+.06,-.5],[.55,.7],0,null,'off'),L('Tray 4 off',[0,TY(3)+.1,.5],[.72,.82],0,null,'off'),L('Others OK',[0,TY(6)+.1,.5],[.82,.97],0,null,'ok')],
  apply(s,p,T){const K=3,y=TY(K),D0=[.1,.155,.21,.265];
    s.drops=D0.map(a=>(p-a)/.04);s.leak=1;s.puddle=.13*D0.reduce((n,a)=>n+sm(a+.035,a+.045,p),0)/4;
@@ -811,38 +811,38 @@ const CH=[
 ];
 
 
-const CH_INTRO={nm:'DCIM',dur:18,hudT:'DCIM overview',
- camKeys:[[0,[.95,1.85,OFF_Z-1.15],[-.05,1.42,OFF_Z+1.2]],[.3,[.7,1.76,OFF_Z-.75],[0,1.44,OFF_Z+1.2]],[.55,[.16,1.56,OFF_Z+.1],[0,1.45,OFF_Z+1.2]],[.62,[0,1.45,OFF_Z+.61],[0,1.45,OFF_Z+1.2]],[.705,[0,1.45,OFF_Z+.61],[0,1.45,OFF_Z+1.2]],[.71,[0,1.5,1.9],[0,1.42,0]],[.86,[.3,1.6,1.95],[0,1.4,0]],[1,[7.5,6.5,13.5],[0,.8,1.3]]],
- snap:[[0,.012],[.704,.86]],
+const CH_INTRO={nm:'DCIM',dur:7,hudT:'DCIM overview',
+ camKeys:[[0,[.95,1.85,OFF_Z-1.15],[-.05,1.42,OFF_Z+1.2]],[.2,[.7,1.76,OFF_Z-.75],[0,1.44,OFF_Z+1.2]],[.46,[.16,1.56,OFF_Z+.1],[0,1.45,OFF_Z+1.2]],[.56,[0,1.45,OFF_Z+.61],[0,1.45,OFF_Z+1.2]],[.655,[0,1.45,OFF_Z+.61],[0,1.45,OFF_Z+1.2]],[.66,[0,1.5,1.9],[0,1.42,0]],[.78,[.3,1.6,1.95],[0,1.4,0]],[1,[7.5,6.5,13.5],[0,.8,1.3]]],
+ snap:[[0,.03],[.654,.78]],
  title:'One system watches every rack',
  sum:'An operator watches the whole data center from one DCIM dashboard. Rack 1 is selected, and the view travels through the screen into the rack room.',
  bul:['DCIM: Data Center Infrastructure Management.','Each rack card: servers, temperature, power, status.','RC1 on the dashboard is the RC1 rack in the hall.'],
- steps:[[0,'DCIM','Operator dashboard'],[.56,'RC1','Rack 1 selected'],[.66,'Enter','Through the screen'],[.8,'Hall','The rack room']],
+ steps:[[0,'DCIM','Operator dashboard'],[.38,'RC1','Rack 1 selected'],[.6,'Enter','Through the screen'],[.72,'Hall','The rack room']],
  labels:()=>[],
- apply(s,p,T){s.intro=1-sm(.705,.71,p);s.fleet=sm(.7,.71,p);for(let i=0;i<8;i++)s.heat[i]=.28;s.rmc=.8;
-   if(s.intro>0)drawDash(T,p<.69?sm(.56,.62,p):0,sm(.62,.68,p),sm(.62,.64,p));},
+ apply(s,p,T){s.intro=1-sm(.655,.66,p);s.fleet=sm(.65,.66,p);for(let i=0;i<8;i++)s.heat[i]=.28;s.rmc=.8;
+   if(s.intro>0)drawDash(T,p<.6?sm(.34,.44,p):0,sm(.44,.52,p),sm(.44,.47,p));},
  hud(c,p){tx(c,'24',10,52,'#e7eef5',26);tx(c,'racks',50,52,MUTE,10);tx(c,'24',110,52,GREEN,26);tx(c,'OK',150,52,MUTE,10);tx(c,'0',230,52,GREEN,26);tx(c,'alarms',252,52,MUTE,10);
    ['One dashboard for the whole hall','Per rack: servers, temperature, power','Selected: RC1, Rack 1'].forEach((t,i)=>tx(c,t,10,100+i*18,i===2&&p>.6?TEAL:'#cbd7e2',10));}};
 const introCv=$('#dcimFx'),ix=introCv.getContext('2d');let introOn=false,iRect=null;
 function introDraw(p){
-  const show=p>.5&&p<.9&&!insp;
+  const show=p>.5&&p<.79&&!insp;
   if(!show){if(introOn){introCv.style.display='none';introOn=false;}if(p<.5)iRect=null;return;}
   if(!introOn){introCv.style.display='block';introOn=true;}
   const dpr=Math.min(window.devicePixelRatio||1,2),cw=Math.round(W*dpr),chh=Math.round(H*dpr);if(introCv.width!==cw||introCv.height!==chh){introCv.width=cw;introCv.height=chh;}
   const x=ix;x.setTransform(dpr,0,0,dpr,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,W,H);
-  if(p<.7&&R_SCREEN){const a=new THREE.Vector3(-.42,1.45+.23625,OFF_Z+1.218).project(camera),b=new THREE.Vector3(.42,1.45-.23625,OFF_Z+1.218).project(camera);
+  if(p<.64&&R_SCREEN){const a=new THREE.Vector3(-.42,1.45+.23625,OFF_Z+1.218).project(camera),b=new THREE.Vector3(.42,1.45-.23625,OFF_Z+1.218).project(camera);
     const r={x:Math.min(a.x,b.x),y:Math.max(a.y,b.y),X:Math.max(a.x,b.x),Y:Math.min(a.y,b.y)};iRect={x:(r.x*.5+.5)*W,y:(-r.y*.5+.5)*H,w:(r.X-r.x)*.5*W,h:(r.y-r.Y)*.5*H};}
   let R0=iRect;if(!R0){const k=Math.max(W/1600,H/900);R0={x:(W-1600*k)/2,y:(H-900*k)/2,w:1600*k,h:900*k};}
-  const s0=R0.w/1600,sT=1.5*H/MR.h,z=Math.min(1.35,Math.max(0,(p-.685)/.13)),ze=z<=1?sm(0,1,z):1+(z-1)*1.6,sc=s0*Math.pow(sT/s0,ze);
+  const s0=R0.w/1600,sT=1.5*H/MR.h,z=Math.min(1.35,Math.max(0,(p-.62)/.1)),ze=z<=1?sm(0,1,z):1+(z-1)*1.6,sc=s0*Math.pow(sT/s0,ze);
   const P0x=R0.x+RC1C.x*s0,P0y=R0.y+RC1C.y*s0,m=sm(0,.7,z),cx=lerp(P0x,W/2,m),cy=lerp(P0y,H/2,m),ox=cx-RC1C.x*sc,oy=cy-RC1C.y*sc;
-  const bg=sm(.68,.693,p);if(bg>0){x.globalAlpha=bg;x.fillStyle='#0b1118';x.fillRect(0,0,W,H);}
-  x.globalAlpha=sm(.665,.69,p);x.drawImage(dashCv,ox,oy,1600*sc,900*sc);
-  const bl=bump(.685,.83,p);if(bl>0){for(let j=1;j<=4;j++){const f=1+j*.035*bl,w2=1600*sc*f,h2=900*sc*f;x.globalAlpha=.16*bl;x.drawImage(dashCv,cx-(RC1C.x*sc)*f,cy-(RC1C.y*sc)*f,w2,h2);}
+  const bg=sm(.615,.63,p);if(bg>0){x.globalAlpha=bg;x.fillStyle='#0b1118';x.fillRect(0,0,W,H);}
+  x.globalAlpha=sm(.6,.62,p);x.drawImage(dashCv,ox,oy,1600*sc,900*sc);
+  const bl=bump(.62,.76,p);if(bl>0){for(let j=1;j<=4;j++){const f=1+j*.035*bl,w2=1600*sc*f,h2=900*sc*f;x.globalAlpha=.16*bl;x.drawImage(dashCv,cx-(RC1C.x*sc)*f,cy-(RC1C.y*sc)*f,w2,h2);}
     x.globalAlpha=1;x.globalCompositeOperation='lighter';const g=x.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.6);g.addColorStop(0,'rgba(120,220,255,'+(.35*bl)+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
     x.lineWidth=2;for(let k=0;k<46;k++){const an=noise(k*3.1)*Math.PI*2,r0=(.15+.5*noise(k*7.3))*Math.max(W,H)*(.3+z*.5),len=(40+160*noise(k+.5))*(.5+bl);x.strokeStyle='rgba(140,225,255,'+(.5*bl*noise(k*1.7))+')';x.beginPath();x.moveTo(W/2+Math.cos(an)*r0,H/2+Math.sin(an)*r0);x.lineTo(W/2+Math.cos(an)*(r0+len),H/2+Math.sin(an)*(r0+len));x.stroke();}
     if(sc>2.2){x.globalCompositeOperation='source-over';x.globalAlpha=Math.min(.35,(sc-2.2)*.08)*bl;x.fillStyle='#000';const st=Math.max(3,sc*.9);for(let yy=(oy%st+st)%st;yy<H;yy+=st)x.fillRect(0,yy,W,st*.28);}
     x.globalCompositeOperation='source-over';}
-  const pd=sm(.78,.88,p);if(pd>0){const rad=pd*Math.hypot(W,H)*.62;x.globalAlpha=1;x.globalCompositeOperation='destination-out';const g=x.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(1,rad));g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.72,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const pd=sm(.69,.77,p);if(pd>0){const rad=pd*Math.hypot(W,H)*.62;x.globalAlpha=1;x.globalCompositeOperation='destination-out';const g=x.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(1,rad));g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.72,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
     x.globalCompositeOperation='lighter';x.strokeStyle='rgba(94,234,212,'+(.9*(1-pd))+')';x.lineWidth=6;x.shadowColor='#5eead4';x.shadowBlur=24;x.beginPath();x.arc(W/2,H/2,rad*.86,0,7);x.stroke();x.shadowBlur=0;x.globalCompositeOperation='source-over';}
   x.globalAlpha=1;}
 
@@ -866,7 +866,7 @@ const CH_TRAY3D={nm:'Inside a tray',dur:20,hudT:'Parts of an Active Track',
  labels:()=>[L('Server tray',[.45,TY(TRX)+.14,.5],[0,.2]),...TRAY_DEF.slice(0,8).map((d,i)=>L(d[1],d[3],TW(i),0,'tray'))],
  apply(s,p,T){const back=sm(.92,.99,p);s.trSlide=sm(.03,.16,p)*(1-back);s.trOut=sm(.13,.34,p)*(1-back);s.trLid=sm(.32,.44,p)*(1-sm(.88,.95,p));s.trFocus=focusIdx(p,TF0,TFW,8);s.trPulse=sm(.42,.48,p)*(1-sm(.9,.94,p));s.rmc=.5;},
  hud(c,p){const f=focusIdx(p,TF0,TFW,8);rowsList(c,TRAY_DEF.slice(0,8).map(d=>d[0]),f<0?-1:f-1,30,18.5);tx(c,'Typical AI compute tray layout, illustrative',10,186,MUTE,8.5);}};
-CH.unshift(CH.pop());CH.splice(3,0,CH_RMC3D,CH_TRAY3D);CH.unshift(CH_INTRO);[18,8,7,11,24,20,8,8,22,33,24,19,9,12,9,8,8].forEach((d,i)=>{CH[i].dur=Math.max(d,Math.ceil(VO_LEN[i]+.9));});
+CH.unshift(CH.pop());CH.splice(3,0,CH_RMC3D,CH_TRAY3D);CH.unshift(CH_INTRO);[7,3,3,3,13,3,3,3,3,3,3,3,3,3,3,3,3].forEach((d,i)=>{CH[i].dur=Math.round(Math.max(d,VO_LEN[i]+.5)*10)/10;});
 /* ---------- timeline ---------- */
 const starts=[];let total=0;CH.forEach(c=>{starts.push(total);total+=c.dur;});
 let T=0,playing=false,started=false,voiceOn=true,speed=1,cur=-1;
