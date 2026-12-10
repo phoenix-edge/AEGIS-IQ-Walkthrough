@@ -175,7 +175,7 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-famil
 <body>
 <div class="app collapsed" id="app">
 <div class="top">
-  <div class="brand"><div class="logo" aria-hidden="true">RMC</div><h1>Rack Management Controller</h1><span>i.MX95 + MachXO5 platform overview</span></div>
+  <div class="brand"><div class="logo" aria-hidden="true">RMC</div><h1>Rack Management Controller</h1><span>i.MX95 + MachXO5-T platform overview</span></div>
   <nav class="pills" id="pills" aria-label="Chapters" hidden></nav>
 </div>
 
@@ -220,7 +220,7 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-famil
 
 
 <div id="end"><div class="endbox"><h2>Platform summary</h2><p class="sub">Illustrative simulation. Timing figures are design targets.</p>
-<ul><li><b>Sees every sample.</b> Parallel, hardware-timed capture on the FPGA, stamped at the moment of capture.</li><li><b>Acts in microseconds.</b> Throttle and protection signals do not wait for a software loop.</li><li><b>Protects the rack.</b> Graded leak response, a hard-coded security allow list and attestation.</li><li><b>Predicts failures.</b> Thermal, power and wear forecasts, with incident replay on one timeline.</li><li><b>Reports savings.</b> Energy, carbon and cost against an uncontrolled baseline.</li></ul>
+<ul><li><b>Sees every sample.</b> Parallel, hardware-timed capture on the FPGA, stamped at the moment of capture.</li><li><b>Acts in microseconds.</b> Throttle and protection signals do not wait for a software loop.</li><li><b>Protects the rack.</b> A sensor and a valve per tray isolate a leak to one server; a hard-coded allow list and attestation guard management traffic.</li><li><b>Predicts problems.</b> A live heat map and thermal and power forecasts, with incident replay on one timeline.</li><li><b>Reports savings.</b> Energy, carbon and cost against an uncontrolled baseline.</li></ul>
 <div class="row"><button id="again" type="button">Replay</button><button id="explore" class="ghost" type="button">Close</button></div></div></div>
 
 <script src="vendor/three.min.js"></script>
@@ -299,7 +299,7 @@ function buildRmcInternals(R){
 }
 function buildTrayInternals(R,tg){
   R.trLidMat=std(0x252d35,{transparent:true,opacity:1,metalness:.6,roughness:.4});R.trLid=openTray(tg,.82,.14,.9,R.trLidMat);board(tg,.76,.84,-.058);
-  mesh(G.box,std(0x1b4d5a,{roughness:.5}),.26,.008,.2,-.26,-.051,.3,tg);chip(tg,'i.MX95\nBMC',.085,.02,.085,-.31,-.037,.3,'#11302f');chip(tg,'MachXO5\n-T',.075,.018,.075,-.2,-.038,.3,'#11302f');
+  mesh(G.box,std(0x1b4d5a,{roughness:.5}),.26,.008,.2,-.26,-.051,.3,tg);chip(tg,'i.MX95\nBMC',.085,.02,.085,-.31,-.037,.3,'#11302f');chip(tg,'MachXO5-T\n-T',.075,.018,.075,-.2,-.038,.3,'#11302f');
   mesh(G.box,SILVER(),.2,.05,.2,.05,-.03,0,tg);for(let k=0;k<4;k++)mesh(G.box,std(0x1a2a1f),.014,.045,.22,[-.12,-.09,.22,.25][k],-.032,0,tg);
   [-.1,.22].forEach(x=>{mesh(G.box,std(0x2b3238,{metalness:.7,roughness:.4}),.3,.055,.2,x,-.026,-.3,tg);mesh(G.cyl,M.dark,.06,.058,.06,x,-.024,-.3,tg);});
   mesh(G.box,SILVER(),.08,.05,.07,-.33,-.028,.41,tg);mesh(G.box,SILVER(),.04,.04,.06,.16,-.03,.41,tg);
@@ -407,8 +407,8 @@ const CH=[
  title:'Zoom into one rack',
  sum:'This is one rack from the hall: a single controller on top monitors the servers, power shelf, cooling and network.',
  bul:['i.MX95 SoC: OpenBMC aggregator and Redfish API.','MachXO5-T FPGA: real-time timestamps, thresholds and sideband control.'],
- labels:()=>[L('Top-of-rack management switch',[.5,2.6,.3],[.6,1]),L('Rack Management Controller tray',[0,2.46,.5],[.6,1]),L('Server trays, one LATU-DCSCM each',[.5,1.62,.5],[.6,1]),L('Liquid-cooling CDU',[.3,.78,.5],[.6,1]),L('Shared power shelf and BBUs',[.4,.4,.5],[.6,1])],
- apply(s,p,T){s.fleet=1-sm(0,.55,p);s.cloud=0;s.bus=[.5,.5,.5];for(let i=0;i<8;i++)s.heat[i]=.3+.1*Math.sin(T*1.5+i);s.rmc=.9;},
+ labels:()=>[L('Zone 1: DCIM, northbound Redfish API / gNMI',[.62,3.0,0],[.62,1]),L('Vertical backplane / wire harness',[.35,1.25,-.56],[.66,1]),L('48V busbar: LTC4287 / INA238',[0,.95,-.54],[.7,1]),L('Top-of-rack management switch',[.5,2.6,.3],[.6,1]),L('Rack Management Controller tray',[0,2.46,.5],[.6,1]),L('Server trays, one LATU-DCSCM each',[.5,1.62,.5],[.6,1]),L('Liquid-cooling CDU',[.3,.78,.5],[.6,1]),L('Shared power shelf and BBUs',[.4,.4,.5],[.6,1])],
+ apply(s,p,T){s.fleet=1-sm(0,.55,p);s.cloud=.7*sm(.6,.8,p);if(p>.62)for(let k=0;k<3;k++)s.packets.push({a:[0,2.56,.3],b:[0,2.95,0],u:fr(T*.7+k/3),col:'#a78bfa'});s.bus=[.5,.5,.5];for(let i=0;i<8;i++)s.heat[i]=.3+.1*Math.sin(T*1.5+i);s.rmc=.9;},
  hud(c,p){const it=['Hardware timestamping','Parallel multi-channel capture','Hardware attestation','Anomaly detection on the FPGA','Rack security controller','Energy and carbon savings'];c.save();it.forEach((t,i)=>{c.globalAlpha=sm(i*.1,i*.1+.1,p);rowsList(c,[t],0,28+i*21,0);c.translate(0,0);});c.restore();
    it.forEach((t,i)=>{c.globalAlpha=sm(i*.1,i*.1+.1,p);});c.globalAlpha=1;}},
 {nm:'Zones',dur:7,hudT:'Management zones',
@@ -418,7 +418,7 @@ const CH=[
  bul:['Zone 1: orchestrator over Redfish and gNMI. Zone 2: RMC tray.','Zone 3: switch, power shelf, busbar, CDU. Zone 4: server trays.'],
  labels:()=>[
   L('Zone 2: RMC tray',[0,2.46,.5],[0,.27]),L('RMC SoC (i.MX95): OpenBMC aggregator',[-.55,2.46,.5],[.04,.27]),L('MachXO5-T FPGA: PRoT and sideband state machine',[.55,2.7,.5],[.1,.27]),
-  L('Zone 3: shared infrastructure',[0,1.0,.5],[.28,.54]),L('Top-of-rack switch (1/10 GbE OOB)',[.5,2.6,.3],[.3,.54]),L('Shared power shelf and BBUs',[.45,.4,.5],[.33,.54]),L('48V busbar: LTC4287 / INA238 telemetry',[0,1.5,-.54],[.38,.54]),L('Liquid-cooling CDU and fan control board',[-.3,.82,.5],[.42,.54]),
+  L('Zone 3: shared infrastructure',[0,1.0,.5],[.28,.54]),L('Top-of-rack switch (1/10 GbE OOB)',[.5,2.6,.3],[.3,.54]),L('Shared power shelf and BBUs',[.45,.4,.5],[.33,.54]),L('48V busbar: LTC4287 / INA238 telemetry',[0,1.5,-.54],[.38,.54]),L('Liquid-cooling CDU and fan control board',[-.3,.82,.5],[.42,.54]),L('Vertical backplane / wire harness (0.5 to 2.2 m)',[.35,1.25,-.56],[.45,.54]),
   L('Zone 4: server trays',[-.5,1.7,.5],[.55,.78]),L('LATU-DCSCM: i.MX95 BMC + MachXO5-T',[.5,TY(6)+.1,.5],[.57,.78]),L('Host CPU, memory, GPU / PCIe accelerators',[-.5,TY(3),.5],[.62,.78]),L('Intra-tray: QSPI / LTPI, MCTP / PLDM',[.5,TY(1),.5],[.68,.78]),
   L('Zone 1: DCIM over Redfish and gNMI',[0,3.4,0],[.8,1])],
  apply(s,p,T){const z2=bump(0,.28,p),z3=bump(.28,.55,p),z4=bump(.55,.78,p),z1=bump(.78,1.01,p);s.cloud=.4+.6*z1;s.rmc=.3+1.4*z2;s.shelf=.3+1.2*z3;s.cdu=.3+1.2*z3;s.sw=z3;s.tg=1+1.6*z4;s._z=[z1,z2,z3,z4];
@@ -430,7 +430,7 @@ const CH=[
  title:'Three buses, one aggregator',
  sum:'Many slow, different interfaces become one Ethernet link and one Redfish endpoint. Seen from behind the rack.',
  bul:['Blue: Redfish, SSE, gNMI. Red: PRSNT#, PWR_EN, BMC_RST#, ALERT#/THROTTLE#.','Orange: RS-485 and differential I2C carrying Modbus and PMBus.'],
- labels:()=>[L('Out-of-band Ethernet: Redfish, SSE, gNMI',[.3,2.5,-.56],[0,.34]),L('Hardware sideband: PRSNT#, PWR_EN, BMC_RST#, ALERT#/THROTTLE#',[.35,2.5,-.56],[.34,.67]),L('RS-485 / differential I2C: Modbus, PMBus',[.4,2.5,-.56],[.67,1])],
+ labels:()=>[L('Vertical backplane / wire harness',[.35,1.0,-.56],[0,1]),L('Out-of-band Ethernet: Redfish, SSE, gNMI',[.3,2.5,-.56],[0,.34]),L('Hardware sideband: PRSNT#, PWR_EN, BMC_RST#, ALERT#/THROTTLE#',[.35,2.5,-.56],[.34,.67]),L('RS-485 / differential I2C: Modbus, PMBus',[.4,2.5,-.56],[.67,1])],
  apply(s,p,T){const a=bump(0,.34,p),b=bump(.34,.67,p),c=bump(.67,1.01,p);s.bus=[.15+.85*a,.15+.85*b,.15+.85*c];s.rmc=.8;},
  hud(c,p){const a=bump(0,.34,p),b=bump(.34,.67,p),d=bump(.67,1.01,p);[[BAD,'Hardware sideband',b,'PRSNT#  PWR_EN  BMC_RST#  ALERT#'],['#3b9cff','Out-of-band Ethernet',a,'Redfish  SSE  gNMI'],['#ff9f43','RS-485 / diff. I2C',d,'Modbus  PMBus']].sort((x,y)=>x[1]===y[1]?0:0).forEach((r,i)=>{});
    const rows=[['#3b9cff','Out-of-band Ethernet','Redfish, SSE, gNMI',a],['#e5484d','Hardware sideband','PRSNT# PWR_EN BMC_RST# ALERT#',b],['#ff9f43','RS-485 / diff. I2C','Modbus, PMBus',d]];
@@ -552,22 +552,22 @@ const CH_RMC3D={nm:'Inside the RMC',dur:24,hudT:'Parts of the RMC',
  camAlt:{pos:[0,3.14,4.25],tgt:[0,3.06,2.4],w:p=>sm(RF0+6*RFW-.03,RF0+6*RFW,p)*(1-sm(RF0+9*RFW,RF0+9*RFW+.03,p))},
  title:'Inside the Rack Management Controller',
  sum:'The RMC slides out and its lid lifts: two chips linked by FlexSPI, typical memory and power parts, protective buffers, and a front panel built for leak response.',
- bul:['The i.MX95 SoC (OpenBMC) and the MachXO5 FPGA, linked by FlexSPI, do the work.','Front panel: 27 leak sensing and control ports, one per tray, 27 leak LEDs (blue, amber, off) and 5 rack leak sensor ports (OCP RMC v1 rev 1.2, sections 7.1 and 7.5).','Memory, storage and regulators are typical parts. The board layout is schematic.'],
+ bul:['The i.MX95 SoC (OpenBMC) and the MachXO5-T FPGA, linked by FlexSPI, do the work.','Front panel: 27 leak sensing and control ports, one per tray, 27 leak LEDs (blue, amber, off) and 5 rack leak sensor ports (OCP RMC v1 rev 1.2, sections 7.1 and 7.5).','Memory, storage and regulators are typical parts. The board layout is schematic.'],
  labels:()=>[L('Rack Management Controller tray',[0,2.46,.5],[0,.2]),
-  L('i.MX95 SoC: runs OpenBMC',[-.2,0,-.08],FW(0),0,'rmc'),L('MachXO5 FPGA: root of trust, sideband; FlexSPI to i.MX95',[.1,0,-.08],FW(1),0,'rmc'),L('Carrier buffers and ESD protection',[0,0,.2],FW(2),0,'rmc'),
+  L('i.MX95 SoC: runs OpenBMC',[-.2,0,-.08],FW(0),0,'rmc'),L('MachXO5-T FPGA: root of trust, sideband; FlexSPI to i.MX95',[.1,0,-.08],FW(1),0,'rmc'),L('Carrier buffers and ESD protection',[0,0,.2],FW(2),0,'rmc'),
   L('OOB Ethernet to the switch',[-.18,0,.41],FW(3),0,'rmc'),L('RS-485 / differential I2C',[.1,0,.41],FW(4),0,'rmc'),L('Hardware sideband, RMC to trays',[.29,0,.41],FW(5),0,'rmc'),
   L('27 leak LEDs: blue ok, amber leak, off no tray',[-.085,.04,.47],FW(6),0,'rmc'),L('27 leak sensing and control ports, one per tray',[-.085,0,.47],FW(7),0,'rmc'),L('5 rack leak sensor ports (drip tray, manifolds)',[-.31,-.034,.47],FW(8),0,'rmc'),
   L('Memory and storage (typical)',[-.24,0,-.24],FW(9),0,'rmc'),L('Power regulators (typical)',[.19,0,-.3],FW(10),0,'rmc')],
  apply(s,p,T){const back=sm(.92,.99,p);s.rmcSlide=sm(.03,.14,p)*(1-back);s.rmcOut=sm(.12,.3,p)*(1-back);s.rmcLid=sm(.28,.38,p)*(1-sm(.88,.95,p));s.rmcFocus=focusIdx(p,RF0,RFW,11);s.rmcFace=sm(RF0+6*RFW-.025,RF0+6*RFW+.005,p)*(1-sm(RF0+9*RFW-.005,RF0+9*RFW+.025,p));s.rmcPulse=sm(.36,.4,p)*(1-sm(.88,.92,p));s.rmc=.9;s.bus=[.3,.3,.3];},
- hud(c,p){const f=focusIdx(p,RF0,RFW,11);rowsList(c,['i.MX95 SoC','MachXO5 FPGA (FlexSPI link)','Carrier buffers, ESD protection','OOB Ethernet','RS-485 / differential I2C','Hardware sideband','27 leak LEDs','27 leak sensing and control ports','5 rack leak sensor ports','Memory and storage (typical)','Power regulators (typical)'],f<0?-1:f-1,24,14.2);tx(c,'Schematic layout, parts positions illustrative',10,186,MUTE,8.5);}};
+ hud(c,p){const f=focusIdx(p,RF0,RFW,11);rowsList(c,['i.MX95 SoC','MachXO5-T FPGA (FlexSPI link)','Carrier buffers, ESD protection','OOB Ethernet','RS-485 / differential I2C','Hardware sideband','27 leak LEDs','27 leak sensing and control ports','5 rack leak sensor ports','Memory and storage (typical)','Power regulators (typical)'],f<0?-1:f-1,24,14.2);tx(c,'Schematic layout, parts positions illustrative',10,186,MUTE,8.5);}};
 const TF0=.46,TFW=.055,TW=i=>[TF0+i*TFW,TF0+(i+1)*TFW];
 const CH_TRAY3D={nm:'Inside a tray',dur:20,hudT:'Parts of an Active Track',
  cam:[[2.4,2.6,4.2],[.9,3.0,3.9],[0,1.9,.4],[0,2.0,1.1]],
  title:'Inside an Active Track (server tray)',
  sum:'A server tray slides out and opens: the LATU-DCSCM card, the host CPU and memory under a liquid cold plate, the accelerators, and the leak sensors that report to the RMC.',
- bul:['LATU-DCSCM card: an i.MX95 BMC and a MachXO5 FPGA manage the tray.','Leak sensors around the cold plates and at the tray base report to the RMC over the leak sensing and control cable, which also carries power control.','Tray Ethernet goes straight to the switch. All trays share this architecture; the layout is schematic.'],
+ bul:['LATU-DCSCM card: an i.MX95 BMC and a MachXO5-T FPGA manage the tray.','Leak sensors around the cold plates and at the tray base report to the RMC over the leak sensing and control cable, which also carries power control.','Tray Ethernet goes straight to the switch. All trays share this architecture; the layout is schematic.'],
  labels:()=>[L('One Active Track (server tray)',[.45,TY(TRX)+.14,.5],[0,.2]),
-  L('LATU-DCSCM: i.MX95 BMC + MachXO5 FPGA',[-.26,0,.3],TW(0),0,'tray'),L('Host CPU and memory under a liquid cold plate',[.05,0,0],TW(1),0,'tray'),L('GPU / PCIe accelerators',[.06,0,-.3],TW(2),0,'tray'),
+  L('LATU-DCSCM: i.MX95 BMC + MachXO5-T FPGA',[-.26,0,.3],TW(0),0,'tray'),L('Host CPU and memory under a liquid cold plate',[.05,0,0],TW(1),0,'tray'),L('GPU / PCIe accelerators',[.06,0,-.3],TW(2),0,'tray'),
   L('OOB Ethernet, straight to the switch',[-.33,0,.41],TW(3),0,'tray'),L('Hardware sideband connector',[.3,0,.41],TW(4),0,'tray'),L('Intra-tray: QSPI / LTPI, MCTP / PLDM',[-.05,0,.2],TW(5),0,'tray'),
   L('Leak sensors: cold plates and tray base',[.05,-.05,-.11],TW(6),0,'tray'),L('Leak sensing and control cable to the RMC',[.16,0,.41],TW(7),0,'tray')],
  apply(s,p,T){const back=sm(.92,.99,p);s.trSlide=sm(.03,.16,p)*(1-back);s.trOut=sm(.13,.34,p)*(1-back);s.trLid=sm(.32,.44,p)*(1-sm(.88,.95,p));s.trFocus=focusIdx(p,TF0,TFW,8);s.trPulse=sm(.42,.48,p)*(1-sm(.9,.94,p));s.rmc=.5;},
@@ -684,7 +684,7 @@ function paint(s,T,dt){
   hero.flowMat.opacity=.25+.75*s.flow;
   hero.flow.forEach((m,j)=>{const cold=j<8,u=fr(flowPh+(j%8)/8);m.position.set(cold?-.38:-.30,cold?.65+u*1.65:2.3-u*1.65,-.56);});
   hero.busMat.forEach((m,b)=>m.opacity=.2+.8*s.bus[b]);
-  hero.pulses.forEach(o=>{const ph=fr(pulsePh*(.6+.2*o.b)+o.j/10),k=(o.j*3+o.b)%8,ty=TY(k),x=[.30,.35,.40][o.b];let y,z;if(ph<.75){y=lerp(2.36,ty,ph/.75);z=-.56;}else{y=ty;z=lerp(-.56,-.44,(ph-.75)/.25);}o.m.position.set(x,y,z);o.m.scale.setScalar(.012+.022*s.bus[o.b]);});
+  hero.pulses.forEach(o=>{const ph=fr(pulsePh*(.6+.2*o.b)+o.j/10),k=(o.j*3+o.b)%8,ty=TY(k),x=[.30,.35,.40][o.b];let y,z;if(ph<.75){y=lerp(o.b===0?2.5:2.36,ty,ph/.75);z=-.56;}else{y=ty;z=lerp(-.56,-.44,(ph-.75)/.25);}o.m.position.set(x,y,z);o.m.scale.setScalar(.012+.022*s.bus[o.b]);});
   hero.sensors.forEach((m,i)=>{const t=s.sensor[i],fl=t>.5?.6+.4*Math.sin(T*14):1;m.color.setRGB(lerp(.24,1,t),lerp(.86,.36,t),lerp(.52,.36,t));m.emissive.copy(m.color);m.emissiveIntensity=.35+.9*t*fl;});
   hero.valves.forEach((v,i)=>{const c=1-s.valve[i];v.vm.color.setRGB(lerp(.24,1,c),lerp(.86,.36,c),lerp(.52,.36,c));v.vm.emissive.copy(v.vm.color);v.vm.emissiveIntensity=.3+.5*c;v.hd.rotation.y=c*Math.PI/2;
     v.fl.visible=s.valve[i]>.5&&s.flow>.1;if(v.fl.visible)v.fl.position.z=-.57+.13*fr(flowPh*2.2+i*.13);});
