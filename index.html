@@ -572,9 +572,6 @@ function ball(p,r,mat,sy,sz){const m=mesh(G.sph,mat,r,r*(sy||1),r*(sz||1),...p,o
   mesh(G.box,OM.top,1.7,.04,.8,0,.95,1.15,o);[[-.8,.8],[.8,.8],[-.8,1.5],[.8,1.5]].forEach(a=>mesh(G.box,OM.desk,.04,.93,.04,a[0],.47,a[1],o));
   mesh(G.box,OM.blk,.88,.52,.03,0,1.45,1.235,o);{const gm=new THREE.MeshBasicMaterial({color:0x22c55e});[[.872,.008,0,.2555],[.872,.008,0,-.2555],[.008,.519,-.436,0],[.008,.519,.436,0]].forEach(a=>mesh(G.box,gm,a[0],a[1],.006,a[2],1.45+a[3],1.219,o));}mesh(G.box,OM.desk,.06,.3,.04,0,1.12,1.27,o);mesh(G.box,OM.desk,.3,.015,.2,0,.98,1.24,o);
   R_SCREEN=new THREE.Mesh(new THREE.PlaneGeometry(.84,.4725),new THREE.MeshBasicMaterial({map:dashTex,toneMapped:false}));R_SCREEN.position.set(0,1.45,1.218);R_SCREEN.rotation.y=Math.PI;o.add(R_SCREEN);
-  const side=new THREE.Group();side.position.set(.78,0,1.05);side.rotation.y=-.5;o.add(side);mesh(G.box,OM.blk,.5,.3,.025,0,1.38,0,side);
-  const sc=mesh(G.box,new THREE.MeshBasicMaterial({map:cvTex(256,150,(x,w,h)=>{x.fillStyle='#0b1118';x.fillRect(0,0,w,h);x.strokeStyle='#5eead4';x.lineWidth=3;x.beginPath();for(let i=0;i<=40;i++){const X=10+i*5.9,Y=95-30*Math.sin(i*.4)-15*noise(i);i?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();x.fillStyle='#3ddc84';for(let i=0;i<6;i++)x.fillRect(14+i*40,118,30,18);})}),.47,.27,.004,0,1.38,-.014,side);sc.rotation.y=Math.PI;
-  mesh(G.box,OM.desk,.05,.25,.04,0,1.15,.02,side);
   mesh(G.box,OM.blk,.46,.02,.15,-.04,.98,.88,o);mesh(G.box,OM.blk,.06,.02,.1,.32,.98,.9,o);
   const mug=mesh(G.cyl,std(0xdfe5ea,{roughness:.5,metalness:0}),.04,.1,.04,-.6,1.02,.95,o);
   mesh(G.box,OM.fab,.5,.08,.48,-.18,.55,.33,o);mesh(G.box,OM.fab,.48,.62,.06,-.18,.98,.06,o);mesh(G.cyl,OM.blk,.03,.45,.03,-.18,.3,.3,o);mesh(G.box,OM.blk,.5,.03,.05,-.18,.06,.3,o);mesh(G.box,OM.blk,.05,.03,.5,-.18,.06,.3,o);
