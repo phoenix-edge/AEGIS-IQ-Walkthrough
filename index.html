@@ -214,7 +214,6 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-famil
   <section class="insp" id="insp" aria-label="Inspect panel"><div class="insph"><div><p class="ie">Video paused. Exploring live</p><h3 id="inspT"></h3></div><button type="button" id="inspX" aria-label="Close and resume the video">Resume video</button></div><p class="is" id="inspS"></p><div class="il" id="inspL"></div><p class="id" id="inspD"></p><p class="ih">Drag to rotate, scroll to zoom. Click another tray or the RMC to switch.</p></section>
   <div class="tscale" id="tscale" aria-label="Temperature scale"><span>Temperature</span><i></i><div><b>24°C</b><b>alarm 80°C</b><b>94°C</b></div><em>illustrative values</em></div>
   <div class="steps" id="steps" aria-live="polite"><div class="stepcap" id="stepCap"></div><div class="steprow" id="stepRow"></div></div>
-  <button class="tapsound" id="tapSound" type="button">Tap anywhere to turn on the voice-over</button>
   <button class="vreset" id="vreset" type="button">Reset view</button>
   <div class="tip360" id="tip360" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/><circle cx="12" cy="12" r="2.2"/></svg><span><b>Interactive 3D.</b> <span class="mse">Drag to rotate the rack 360°, scroll to zoom, and click the RMC or any server tray to open it.</span><span class="tch">Drag to rotate the rack 360°, pinch to zoom, and tap the RMC or any server tray to open it.</span> The video pauses while you explore.</span></div><div class="stagebar"><div class="legend" aria-label="Connection colours"><span><i style="background:#3b9cff"></i>OOB Ethernet</span><span><i style="background:#e5484d"></i>Hardware sideband</span><span><i style="background:#ff9f43"></i>RS-485 / I2C</span></div></div>
   <div id="err">The 3D view needs WebGL. Please open this page in a current browser.</div>
@@ -627,17 +626,17 @@ function startTour(withVoice){
 }
 // Browsers block sound until the viewer interacts with the page. The tour starts at once; if sound is blocked, a small notice asks for one tap.
 let soundBlocked=false;
-function unblock(){if(!soundBlocked)return;soundBlocked=false;$('#tapSound').classList.remove('show');try{const pr=voice.play();if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}
-['pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,unblock,{capture:true}));
+let unblockedAt=0;function unblock(){if(!soundBlocked)return;soundBlocked=false;unblockedAt=performance.now();if(!voiceOn||!playing||insp)return;try{const lt=T-starts[cur]-.3;if(lt>=0&&isFinite(voice.duration)&&lt<voice.duration)voice.currentTime=lt;const pr=voice.play();if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}
+['pointerdown','pointerup','touchstart','touchend','mousedown','click','keydown'].forEach(ev=>window.addEventListener(ev,unblock,{capture:true}));
 const SND={on:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sl">Voice on</span>',off:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sl">Voice off</span>'};
 function setSnd(){$('#snd').innerHTML=voiceOn?SND.on:SND.off;$('#snd').classList.toggle('on',voiceOn);$('#snd').setAttribute('aria-pressed',String(voiceOn));}
-$('#snd').onclick=()=>{voiceOn=!voiceOn;setSnd();if(!voiceOn)voice.pause();};
+$('#snd').onclick=()=>{if(performance.now()-unblockedAt<800&&voiceOn)return;voiceOn=!voiceOn;setSnd();if(!voiceOn)voice.pause();};
 $('#fsBtn').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen&&d.exitFullscreen();else{const el=d.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);}};
 function syncVoice(){
   if(voiceCh!==cur){voice.pause();voice.src='audio/c'+String(VOF[cur]).padStart(2,'0')+'.mp3';voiceCh=cur;}
   const lt=T-starts[cur]-.3,dur=isFinite(voice.duration)?voice.duration:1e9;
   if(started&&playing&&voiceOn&&lt>=0&&lt<dur){
-    if(voice.paused&&!soundBlocked){try{voice.currentTime=lt;voice.playbackRate=speed;const pr=voice.play();if(pr&&pr.catch)pr.catch(err=>{if(err&&err.name==='NotAllowedError'){soundBlocked=true;$('#tapSound').classList.add('show');}});}catch(e){}}
+    if(voice.paused&&!soundBlocked){try{voice.currentTime=lt;voice.playbackRate=speed;const pr=voice.play();if(pr&&pr.catch)pr.catch(err=>{if(err&&err.name==='NotAllowedError')soundBlocked=true;});}catch(e){}}
     else if(Math.abs(voice.currentTime-lt)>.7){voice.currentTime=lt;}
     voice.playbackRate=speed;
   }else if(!voice.paused)voice.pause();
