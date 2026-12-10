@@ -530,9 +530,12 @@ function drawDash(t,cu,click,sel){const key=Math.floor(t*12);if(key===dashKey)re
   x.fillStyle='#0b1118';x.fillRect(0,0,Wd,Hd);x.fillStyle='#0f1821';x.fillRect(0,0,Wd,118);x.fillStyle='#1d2a36';x.fillRect(0,117,Wd,2);
   drawLogos(x,28,12,180,94);x.textBaseline='alphabetic';x.textAlign='left';
   x.fillStyle='#e7eef5';x.font='600 36px '+DF;x.fillText('DCIM – Data Center Infrastructure Management',240,58);
-  x.fillStyle='#8aa0b4';x.font='400 22px '+DF;x.fillText('Hall A  ·  Rack overview',240,92);
-  rr(x,1170,38,250,46,23);x.fillStyle='#10301f';x.fill();x.fillStyle='#3ddc84';x.beginPath();x.arc(1196,61,7,0,7);x.fill();x.fillStyle='#7ee2a8';x.font='500 20px '+DF;x.fillText('All systems normal',1214,68);
-  const sec=Math.floor(t)+38,clk='10:42:'+String(sec%60).padStart(2,'0');x.fillStyle='#cbd7e2';x.font='500 24px '+MONO;x.textAlign='right';x.fillText(clk,1572,69);x.textAlign='left';
+  x.fillStyle='#8aa0b4';x.font='400 22px '+DF;x.fillText('Hall A  ·  Rack overview  ·  Signed in as administrator',240,92);
+  rr(x,1090,38,232,46,23);x.fillStyle='#10301f';x.fill();x.fillStyle='#3ddc84';x.beginPath();x.arc(1116,61,7,0,7);x.fill();x.fillStyle='#7ee2a8';x.font='500 20px '+DF;x.fillText('All systems normal',1132,68);
+  rr(x,1336,30,240,62,31);x.fillStyle='#0f2a1a';x.fill();x.strokeStyle='#3ddc84';x.lineWidth=2;x.stroke();
+  x.fillStyle='#16a34a';x.beginPath();x.moveTo(1366,42);x.lineTo(1384,48);x.lineTo(1384,62);x.quadraticCurveTo(1384,76,1366,82);x.quadraticCurveTo(1348,76,1348,62);x.lineTo(1348,48);x.closePath();x.fill();
+  x.strokeStyle='#fff';x.lineWidth=3.5;x.beginPath();x.moveTo(1358,62);x.lineTo(1364,68);x.lineTo(1375,56);x.stroke();
+  x.fillStyle='#e7eef5';x.font='600 20px '+DF;x.fillText('Admin',1398,58);x.fillStyle='#7ee2a8';x.font='500 16px '+DF;x.fillText('Authenticated',1398,80);
   x.fillStyle='#0d151d';x.fillRect(0,119,92,Hd-119);for(let k=0;k<5;k++)dIcon(x,k,20,146+k*76,k===1);
   const K=[['Racks','24'],['IT load','812 kW'],['PUE','1.18'],['Avg inlet','24.1 °C'],['Active alarms','0']],kw=1462/5;
   K.forEach((k,i)=>{const X=120+i*kw;rr(x,X,136,kw-18,94,12);x.fillStyle='#111b25';x.fill();x.fillStyle='#8aa0b4';x.font='400 19px '+DF;x.fillText(k[0],X+20,168);x.fillStyle=i===4?'#7ee2a8':'#e7eef5';x.font='600 34px '+DF;x.fillText(k[1],X+20,212);});
@@ -552,6 +555,7 @@ function drawDash(t,cu,click,sel){const key=Math.floor(t*12);if(key===dashKey)re
   if(cu>0){const ex=RC1C.x+28,ey=RC1C.y+18,e=sm(0,1,cu),px=lerp(980,ex,e),py=lerp(640,ey,e);
     if(click>0&&click<1){x.strokeStyle='rgba(94,234,212,'+(1-click)+')';x.lineWidth=4;x.beginPath();x.arc(ex,ey,14+70*click,0,7);x.stroke();}
     x.beginPath();x.moveTo(px,py);x.lineTo(px,py+34);x.lineTo(px+9,py+26);x.lineTo(px+16,py+40);x.lineTo(px+22,py+37);x.lineTo(px+15,py+23);x.lineTo(px+26,py+23);x.closePath();x.fillStyle='#fff';x.fill();x.strokeStyle='#000';x.lineWidth=2;x.stroke();}
+  x.shadowBlur=0;x.strokeStyle='#22c55e';x.lineWidth=10;x.strokeRect(5,5,Wd-10,Hd-10);x.strokeStyle='rgba(34,197,94,.35)';x.lineWidth=4;x.strokeRect(16,16,Wd-32,Hd-32);
   dashTex.needsUpdate=true;}
 logoCbs.push(()=>{dashKey=-1;});
 const OFF_Z=40,office=new THREE.Group();office.position.set(0,0,OFF_Z);office.visible=false;scene.add(office);
@@ -566,7 +570,7 @@ function ball(p,r,mat,sy,sz){const m=mesh(G.sph,mat,r,r*(sy||1),r*(sz||1),...p,o
   for(let k=0;k<7;k++){mesh(G.box,new THREE.MeshBasicMaterial({color:0x10202e}),.22,.9,.01,-1.05+k*.35,1.95,2.03,o);for(let j=0;j<6;j++)mesh(G.box,new THREE.MeshBasicMaterial({color:(j+k)%3?0x2fbf71:0x3b9cff}),.012,.012,.01,-1.12+k*.35,1.65+j*.11,2.02,o);}
   [[-.9,.8],[.9,.8]].forEach(a=>mesh(G.box,new THREE.MeshBasicMaterial({color:0xfff1dc}),1.2,.02,.3,a[0],3.04,a[1],o));
   mesh(G.box,OM.top,1.7,.04,.8,0,.95,1.15,o);[[-.8,.8],[.8,.8],[-.8,1.5],[.8,1.5]].forEach(a=>mesh(G.box,OM.desk,.04,.93,.04,a[0],.47,a[1],o));
-  mesh(G.box,OM.blk,.88,.52,.03,0,1.45,1.235,o);mesh(G.box,OM.desk,.06,.3,.04,0,1.12,1.27,o);mesh(G.box,OM.desk,.3,.015,.2,0,.98,1.24,o);
+  mesh(G.box,OM.blk,.88,.52,.03,0,1.45,1.235,o);{const gm=new THREE.MeshBasicMaterial({color:0x22c55e});[[.872,.008,0,.2555],[.872,.008,0,-.2555],[.008,.519,-.436,0],[.008,.519,.436,0]].forEach(a=>mesh(G.box,gm,a[0],a[1],.006,a[2],1.45+a[3],1.219,o));}mesh(G.box,OM.desk,.06,.3,.04,0,1.12,1.27,o);mesh(G.box,OM.desk,.3,.015,.2,0,.98,1.24,o);
   R_SCREEN=new THREE.Mesh(new THREE.PlaneGeometry(.84,.4725),new THREE.MeshBasicMaterial({map:dashTex,toneMapped:false}));R_SCREEN.position.set(0,1.45,1.218);R_SCREEN.rotation.y=Math.PI;o.add(R_SCREEN);
   const side=new THREE.Group();side.position.set(.78,0,1.05);side.rotation.y=-.5;o.add(side);mesh(G.box,OM.blk,.5,.3,.025,0,1.38,0,side);
   const sc=mesh(G.box,new THREE.MeshBasicMaterial({map:cvTex(256,150,(x,w,h)=>{x.fillStyle='#0b1118';x.fillRect(0,0,w,h);x.strokeStyle='#5eead4';x.lineWidth=3;x.beginPath();for(let i=0;i<=40;i++){const X=10+i*5.9,Y=95-30*Math.sin(i*.4)-15*noise(i);i?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();x.fillStyle='#3ddc84';for(let i=0;i<6;i++)x.fillRect(14+i*40,118,30,18);})}),.47,.27,.004,0,1.38,-.014,side);sc.rotation.y=Math.PI;
@@ -806,7 +810,7 @@ const CH=[
 
 
 const CH_INTRO={nm:'DCIM',dur:18,hudT:'DCIM overview',
- camKeys:[[0,[.95,1.85,OFF_Z-1.15],[-.05,1.42,OFF_Z+1.2]],[.3,[.7,1.76,OFF_Z-.75],[0,1.44,OFF_Z+1.2]],[.55,[.16,1.56,OFF_Z+.1],[0,1.45,OFF_Z+1.2]],[.64,[0,1.45,OFF_Z+.61],[0,1.45,OFF_Z+1.2]],[.705,[0,1.45,OFF_Z+.61],[0,1.45,OFF_Z+1.2]],[.71,[0,1.5,1.9],[0,1.42,0]],[.86,[.35,1.6,2.5],[0,1.4,0]],[1,[7.5,6.5,13.5],[0,.8,1.3]]],
+ camKeys:[[0,[.95,1.85,OFF_Z-1.15],[-.05,1.42,OFF_Z+1.2]],[.3,[.7,1.76,OFF_Z-.75],[0,1.44,OFF_Z+1.2]],[.55,[.16,1.56,OFF_Z+.1],[0,1.45,OFF_Z+1.2]],[.62,[0,1.45,OFF_Z+.61],[0,1.45,OFF_Z+1.2]],[.705,[0,1.45,OFF_Z+.61],[0,1.45,OFF_Z+1.2]],[.71,[0,1.5,1.9],[0,1.42,0]],[.86,[.35,1.6,2.5],[0,1.4,0]],[1,[7.5,6.5,13.5],[0,.8,1.3]]],
  snap:[[0,.012],[.704,.86]],
  title:'One system watches every rack',
  sum:'An operator watches the whole data center from one DCIM dashboard. Rack 1 is selected, and the view travels through the screen into the rack room.',
@@ -829,8 +833,8 @@ function introDraw(p){
   let R0=iRect;if(!R0){const k=Math.max(W/1600,H/900);R0={x:(W-1600*k)/2,y:(H-900*k)/2,w:1600*k,h:900*k};}
   const s0=R0.w/1600,sT=1.5*H/MR.h,z=Math.min(1.35,Math.max(0,(p-.685)/.13)),ze=z<=1?sm(0,1,z):1+(z-1)*1.6,sc=s0*Math.pow(sT/s0,ze);
   const P0x=R0.x+RC1C.x*s0,P0y=R0.y+RC1C.y*s0,m=sm(0,.7,z),cx=lerp(P0x,W/2,m),cy=lerp(P0y,H/2,m),ox=cx-RC1C.x*sc,oy=cy-RC1C.y*sc;
-  const bg=sm(.675,.69,p);if(bg>0){x.globalAlpha=bg;x.fillStyle='#0b1118';x.fillRect(0,0,W,H);}
-  x.globalAlpha=sm(.655,.685,p);x.drawImage(dashCv,ox,oy,1600*sc,900*sc);
+  const bg=sm(.68,.693,p);if(bg>0){x.globalAlpha=bg;x.fillStyle='#0b1118';x.fillRect(0,0,W,H);}
+  x.globalAlpha=sm(.665,.69,p);x.drawImage(dashCv,ox,oy,1600*sc,900*sc);
   const bl=bump(.685,.83,p);if(bl>0){for(let j=1;j<=4;j++){const f=1+j*.035*bl,w2=1600*sc*f,h2=900*sc*f;x.globalAlpha=.16*bl;x.drawImage(dashCv,cx-(RC1C.x*sc)*f,cy-(RC1C.y*sc)*f,w2,h2);}
     x.globalAlpha=1;x.globalCompositeOperation='lighter';const g=x.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.6);g.addColorStop(0,'rgba(120,220,255,'+(.35*bl)+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
     x.lineWidth=2;for(let k=0;k<46;k++){const an=noise(k*3.1)*Math.PI*2,r0=(.15+.5*noise(k*7.3))*Math.max(W,H)*(.3+z*.5),len=(40+160*noise(k+.5))*(.5+bl);x.strokeStyle='rgba(140,225,255,'+(.5*bl*noise(k*1.7))+')';x.beginPath();x.moveTo(W/2+Math.cos(an)*r0,H/2+Math.sin(an)*r0);x.lineTo(W/2+Math.cos(an)*(r0+len),H/2+Math.sin(an)*(r0+len));x.stroke();}
@@ -1041,7 +1045,7 @@ function paint(s,T,dt){
   const bb=s.bmc;hero.stB.color.setRGB(bb>.5?.2:1,bb>.5?.87:.62*bl(2),bb>.5?.6:.1);hero.stB.emissive.copy(hero.stB.color);
   const fa=s.fpga;hero.stF.color.setRGB(fa>.5?1:.2,fa>.5?.3:.87,fa>.5?.3:.6);hero.stF.emissive.copy(hero.stF.color);hero.stF.emissiveIntensity=.6+.8*fa;
   hero.puddle.visible=s.puddle>.01;hero.puddle.scale.setScalar(.03+.55*s.puddle);
-  hero.cloud.visible=s.cloud>.01;hero.cloud.scale.setScalar(Math.max(.01,s.cloud));hero.cloud.rotation.y=T*.5;
+  hero.cloud.visible=false;hero.cloud.scale.setScalar(Math.max(.01,s.cloud));hero.cloud.rotation.y=T*.5;
   hero.shieldMat.opacity=s.shield;hero.shield.scale.setScalar(.8+.7*s.shield);
   hero.packets.forEach((m,i)=>{const p=s.packets[i];if(!p){m.visible=false;return;}m.visible=true;m.position.set(lerp(p.a[0],p.b[0],p.u),lerp(p.a[1],p.b[1],p.u),lerp(p.a[2],p.b[2],p.u));m.material.color.set(p.col);});
   const fv=s.fleet>.01;fleet.forEach((R,i)=>{R.g.visible=fv;if(!fv)return;R.g.scale.y=Math.max(.02,s.fleet);
