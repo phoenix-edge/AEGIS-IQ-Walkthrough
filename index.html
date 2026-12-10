@@ -489,10 +489,10 @@ const fleetBase=fleet.map((_,i)=>.2+.22*noise(i*7.7+1));
 const FLEET_WARN=[3,7],FLEET_ALERT=15;
 
 /* ---------- DCIM opening: logos, rack badges, operator office, live dashboard ---------- */
-/* Logos: put the provided files at img/dcim-logo.png and img/network-logo.png. They are drawn as supplied (aspect kept). */
+/* Logos: img/dcim-logo.svg (user logo) and img/network-logo.svg. Replace these files to rebrand; they are drawn with their aspect kept. */
 const LOGO={dcim:null,net:null},logoCbs=[];
 function loadLogo(k,src){const im=new Image();im.onload=()=>{LOGO[k]=im;logoCbs.forEach(f=>f());};im.src=src;}
-loadLogo('dcim','img/dcim-logo.png');loadLogo('net','img/network-logo.png');
+loadLogo('dcim','img/dcim-logo.svg');loadLogo('net','img/network-logo.svg');
 const DF='"Segoe UI",Inter,system-ui,sans-serif';
 function fitImg(x,im,X,Y,w,h){const k=Math.min(w/im.width,h/im.height),iw=im.width*k,ih=im.height*k;x.drawImage(im,X,Y+(h-ih)/2,iw,ih);return ih;}
 function drawLogos(x,X,Y,w,h){const a=LOGO.dcim,b=LOGO.net;
