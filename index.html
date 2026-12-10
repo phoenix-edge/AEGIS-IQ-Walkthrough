@@ -54,6 +54,22 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-famil
 .tscale i{display:block;height:8px;border-radius:2px;background:linear-gradient(90deg,#1e3a8a,#0ea5e9 25%,#22c55e 50%,#facc15 70%,#f97316 85%,#ef4444)}
 .tscale div{display:flex;justify-content:space-between;margin-top:4px}.tscale b{font-weight:500}.tscale b:nth-child(2){color:#f97316}
 .tscale em{display:block;margin-top:4px;font-style:normal;color:#5f7283}
+.picktip{position:absolute;left:0;top:0;font:500 11.5px var(--body);color:#06211c;background:var(--accent);border-radius:3px;padding:4px 8px;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap;z-index:3}
+.picktip.show{opacity:1}
+.insp{position:absolute;top:52px;right:14px;width:330px;max-height:calc(100% - 120px);overflow:auto;background:rgba(13,21,28,.94);border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:6px;padding:14px 16px;z-index:4;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s,transform .3s}
+.insp{visibility:hidden}.insp.show{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.insph{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.insp .ie{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.insp h3{font:600 16px/1.25 var(--display);margin:0}
+#inspX{flex:none;font:500 12px var(--body);color:#06211c;background:var(--accent);border:0;border-radius:4px;padding:7px 10px;cursor:pointer}
+.insp .is{font-size:12px;color:var(--mute);margin:10px 0 8px}
+.il{display:flex;flex-wrap:wrap;gap:5px}
+.il button{font:500 11.5px var(--body);color:#b8c6d3;background:#121d26;border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer}
+.il button:hover{border-color:var(--accent);color:var(--text)}
+.il button.on{background:var(--accent);border-color:var(--accent);color:#06211c}
+.insp .id{font-size:13.5px;line-height:1.5;color:#dbe5ee;margin:12px 0 8px;min-height:40px}
+.insp .ih{font:400 10.5px var(--mono);color:#5f7283;margin:0}
+.app.inspecting .tscale{opacity:0!important}
 .vreset{position:absolute;top:12px;right:12px;font:500 11px var(--body);color:var(--text);background:rgba(16,25,33,.9);border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
 .vreset.show{opacity:1;pointer-events:auto}
 .vreset:hover{border-color:var(--accent)}
@@ -166,6 +182,7 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-famil
   .stagebar{left:8px;right:8px;bottom:8px}
   .legend{font-size:10px;gap:2px 10px;padding:4px 8px}
   .hint{display:none}
+  .insp{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:46%;padding:10px 12px}.insp h3{font-size:14px}.insp .id{font-size:12.5px;min-height:0}.insp .ih{display:none}
   .tscale{top:46px;right:8px;width:150px;padding:6px 8px}
   .steps{bottom:46px}.stepcap{font-size:12.5px;padding:6px 10px}.stp span{display:none}.stp.on span{display:inline}.stp{padding:3px 8px}
 }
@@ -183,11 +200,13 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-famil
   <canvas id="gl" aria-label="3D server rack walkthrough"></canvas>
   <div class="vig"></div><div id="labels"></div>
   <div class="ctitle" id="stTitle"></div>
+  <div class="picktip" id="pickTip"></div>
+  <section class="insp" id="insp" aria-label="Inspect panel"><div class="insph"><div><p class="ie">Video paused. Exploring live</p><h3 id="inspT"></h3></div><button type="button" id="inspX" aria-label="Close and resume the video">Resume video</button></div><p class="is" id="inspS"></p><div class="il" id="inspL"></div><p class="id" id="inspD"></p><p class="ih">Drag to rotate, scroll to zoom. Click another tray or the RMC to switch.</p></section>
   <div class="tscale" id="tscale" aria-label="Temperature scale"><span>Temperature</span><i></i><div><b>24°C</b><b>alarm 80°C</b><b>94°C</b></div><em>illustrative values</em></div>
   <div class="steps" id="steps" aria-live="polite"><div class="stepcap" id="stepCap"></div><div class="steprow" id="stepRow"></div></div>
   <button class="tapsound" id="tapSound" type="button">Tap anywhere to turn on the voice-over</button>
   <button class="vreset" id="vreset" type="button">Reset view</button>
-  <div class="stagebar"><div class="legend" aria-label="Connection colours"><span><i style="background:#3b9cff"></i>OOB Ethernet</span><span><i style="background:#e5484d"></i>Hardware sideband</span><span><i style="background:#ff9f43"></i>RS-485 / I2C</span></div><div class="hint" id="hint">Drag to rotate, scroll to zoom</div></div>
+  <div class="stagebar"><div class="legend" aria-label="Connection colours"><span><i style="background:#3b9cff"></i>OOB Ethernet</span><span><i style="background:#e5484d"></i>Hardware sideband</span><span><i style="background:#ff9f43"></i>RS-485 / I2C</span></div><div class="hint" id="hint">Click the RMC or any server tray to look inside</div></div>
   <div id="err">The 3D view needs WebGL. Please open this page in a current browser.</div>
 </main>
 
@@ -297,17 +316,18 @@ function buildRmcInternals(R){
   const P=[[[-.22,.375],[-.22,-.01]],[[.1,.375],[.1,-.015]],[[.29,.375],[.29,-.08],[.165,-.08]],[[-.125,-.08],[.035,-.08]]],cols=[0x3b9cff,0xff9f43,0xe5484d,0xffffff];
   R.rmcPaths=P;R.rmcPulses=[];P.forEach((p,k)=>{for(let j=0;j<2;j++){const m=new THREE.Mesh(G.sph,new THREE.MeshBasicMaterial({color:cols[k]}));m.scale.setScalar(.014);g.add(m);R.rmcPulses.push({m,k,j});}});
 }
-function buildTrayInternals(R,tg){
-  R.trLidMat=std(0x252d35,{transparent:true,opacity:1,metalness:.6,roughness:.4});R.trLid=openTray(tg,.82,.14,.9,R.trLidMat);board(tg,.76,.84,-.058);
-  mesh(G.box,std(0x1b4d5a,{roughness:.5}),.26,.008,.2,-.26,-.051,.3,tg);chip(tg,'i.MX95\nBMC',.085,.02,.085,-.31,-.037,.3,'#11302f');chip(tg,'MachXO5-T\n-T',.075,.018,.075,-.2,-.038,.3,'#11302f');
+function buildTrayInternals(tg){
+  const o={};o.lidMat=std(0x252d35,{transparent:true,opacity:1,metalness:.6,roughness:.4});o.lid=openTray(tg,.82,.14,.9,o.lidMat);board(tg,.76,.84,-.058);
+  mesh(G.box,std(0x1b4d5a,{roughness:.5}),.26,.008,.2,-.26,-.051,.3,tg);chip(tg,'i.MX95\nBMC',.085,.02,.085,-.31,-.037,.3,'#11302f');chip(tg,'MachXO5\n-T',.075,.018,.075,-.2,-.038,.3,'#11302f');
   mesh(G.box,SILVER(),.2,.05,.2,.05,-.03,0,tg);for(let k=0;k<4;k++)mesh(G.box,std(0x1a2a1f),.014,.045,.22,[-.12,-.09,.22,.25][k],-.032,0,tg);
   [-.1,.22].forEach(x=>{mesh(G.box,std(0x2b3238,{metalness:.7,roughness:.4}),.3,.055,.2,x,-.026,-.3,tg);mesh(G.cyl,M.dark,.06,.058,.06,x,-.024,-.3,tg);});
   mesh(G.box,SILVER(),.08,.05,.07,-.33,-.028,.41,tg);mesh(G.box,SILVER(),.04,.04,.06,.16,-.03,.41,tg);
   const rope=std(0xf2b84b,{emissive:0x5a3e08,emissiveIntensity:.5});[[.26,.004,.004,.05,-.051,-.11],[.26,.004,.004,.05,-.051,.11],[.004,.004,.22,-.08,-.051,0],[.004,.004,.22,.18,-.051,0],[.74,.004,.004,0,-.052,-.4],[.74,.004,.004,0,-.052,.395]].forEach(a=>mesh(G.box,rope,...a,tg));
   [-.02,.12].forEach(x=>mesh(G.cyl,std(0x3b82f6,{emissive:0x0b2a55}),.012,.36,.012,x,-.01,-.2,tg).rotation.x=Math.PI/2);mesh(G.box,std(0x5a1519,{emissive:0xe5484d,emissiveIntensity:.35}),.14,.045,.07,.3,-.028,.41,tg);
   trace(tg,0x6fd3c1,.11,.006,-.105,-.0505,.3);trace(tg,0x6fd3c1,.006,.2,-.05,-.0505,.2);
-  R.trHalo=[null,halo(tg,0x6fd3c1,.3,.05,.24,-.26,-.04,.3),halo(tg,0xf2b84b,.7,.08,.3,.065,-.03,0),halo(tg,0x8fa4c4,.66,.09,.24,.06,-.027,-.3),halo(tg,0x3b9cff,.11,.08,.1,-.33,-.025,.41),halo(tg,0xe5484d,.17,.08,.1,.3,-.025,.41),halo(tg,0x6fd3c1,.16,.04,.24,-.1,-.045,.2),halo(tg,0xf2b84b,.76,.02,.84,0,-.05,0),halo(tg,0xe5484d,.06,.06,.08,.16,-.025,.41)];
-  R.trPath=[[-.16,.3],[-.05,.3],[-.05,.1]];R.trPulses=[0,1,2].map(j=>{const m=new THREE.Mesh(G.sph,new THREE.MeshBasicMaterial({color:0xffffff}));m.scale.setScalar(.014);tg.add(m);return{m,j};});
+  o.halo=[null,halo(tg,0x6fd3c1,.3,.05,.24,-.26,-.04,.3),halo(tg,0xf2b84b,.7,.08,.3,.065,-.03,0),halo(tg,0x8fa4c4,.66,.09,.24,.06,-.027,-.3),halo(tg,0x3b9cff,.11,.08,.1,-.33,-.025,.41),halo(tg,0xe5484d,.17,.08,.1,.3,-.025,.41),halo(tg,0x6fd3c1,.16,.04,.24,-.1,-.045,.2),halo(tg,0xf2b84b,.76,.02,.84,0,-.05,0),halo(tg,0xe5484d,.06,.06,.08,.16,-.025,.41)];
+  o.path=[[-.16,.3],[-.05,.3],[-.05,.1]];o.pulses=[0,1,2].map(j=>{const m=new THREE.Mesh(G.sph,new THREE.MeshBasicMaterial({color:0xffffff}));m.scale.setScalar(.014);m.visible=false;tg.add(m);return{m,j};});
+  return o;
 }
 function buildRack(full){
   const g=new THREE.Group(),R={g,trays:[]};
@@ -324,9 +344,9 @@ function buildRack(full){
     const tg=new THREE.Group();tg.position.y=TY(i);g.add(tg);
     const mat=std(0xffffff,{map:trayTex,emissiveMap:trayEm,emissive:0x000000,roughness:.45,metalness:.5});
     mesh(G.box,mat,.82,.12,.02,0,0,.46,tg);
-    if(full&&i===TRX)buildTrayInternals(R,tg);else mesh(G.box,M.dark,.82,.14,.9,0,0,0,tg);
+    const int=full?buildTrayInternals(tg):null;if(!full)mesh(G.box,M.dark,.82,.14,.9,0,0,0,tg);
     const led=new THREE.Mesh(G.box,new THREE.MeshBasicMaterial({color:0x3ddc84}));led.scale.set(.03,.03,.02);led.position.set(-.36,0,.475);tg.add(led);
-    R.trays.push({mat,led,g:tg});
+    R.trays.push({mat,led,g:tg,int});
   }
   R.shelfMat=std(0x2a3038,{emissive:0x3ddc84,emissiveIntensity:.2,emissiveMap:panelEm});
   mesh(G.box,M.dark,.82,.3,.9,0,.22,0,g);mesh(G.box,R.shelfMat,.82,.26,.02,0,.22,.46,g);
@@ -581,15 +601,15 @@ CH.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.cl
   if(i){const t=document.createElement('div');t.className='tick';t.style.left=(starts[i]/total*100)+'%';ticks.appendChild(t);}});
 const fmt=t=>{t=Math.max(0,Math.floor(t));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');};
 const ICON={play:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',again:'<svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>'};
-function setIcon(){$('#play').innerHTML=T>=total-.05?ICON.again:(playing?ICON.pause:ICON.play);}
-$('#play').onclick=()=>{if(!started)return;if(T>=total-.05){T=0;playing=true;}else playing=!playing;setIcon();};
-$('#prev').onclick=()=>{const i=Math.max(0,cur);T=(T-starts[i]>2||i===0)?starts[i]+.01:starts[i-1]+.01;};
-$('#next').onclick=()=>{if(cur<CH.length-1)T=starts[cur+1]+.01;};
+function setIcon(){$('#play').innerHTML=(T>=total-.05&&!insp)?ICON.again:(playing&&!insp?ICON.pause:ICON.play);}
+$('#play').onclick=()=>{if(!started)return;if(insp){closeInspect(false);playing=true;wasPlaying=true;setIcon();return;}if(T>=total-.05){T=0;playing=true;}else playing=!playing;setIcon();};
+$('#prev').onclick=()=>{if(insp)closeInspect(true);const i=Math.max(0,cur);T=(T-starts[i]>2||i===0)?starts[i]+.01:starts[i-1]+.01;};
+$('#next').onclick=()=>{if(insp)closeInspect(true);if(cur<CH.length-1)T=starts[cur+1]+.01;};
 $('#spd').onclick=e=>{speed=speed===1?1.5:speed===1.5?.5:1;e.target.textContent=speed+'x';};
 $('#more').onclick=()=>$('#card').classList.toggle('open');
 $('#again').onclick=()=>{T=0;playing=true;endDismissed=false;setIcon();};$('#explore').onclick=()=>{endDismissed=true;};
-const scrub=$('#scrub');scrub.addEventListener('input',()=>{T=scrub.value/1000*total;});
-window.addEventListener('keydown',e=>{if(!started||e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;if(e.code==='Space'){e.preventDefault();$('#play').click();}else if(e.code==='ArrowRight')$('#next').click();else if(e.code==='ArrowLeft')$('#prev').click();});
+const scrub=$('#scrub');scrub.addEventListener('input',()=>{if(insp)closeInspect(true);T=scrub.value/1000*total;});
+window.addEventListener('keydown',e=>{if(insp&&e.code==='Escape'){closeInspect(true);return;}if(!started||e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;if(e.code==='Space'){e.preventDefault();$('#play').click();}else if(e.code==='ArrowRight')$('#next').click();else if(e.code==='ArrowLeft')$('#prev').click();});
 
 const voice=new Audio();voice.preload='auto';let voiceCh=-1;
 function startTour(withVoice){
@@ -633,6 +653,71 @@ cv.addEventListener('pointerup',()=>{drag=null;});cv.addEventListener('pointerca
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*(1+e.deltaY*.001),.45,1.8);},{passive:false});
 const camPos=new THREE.Vector3(3.6,1.9,5.4),camTgt=new THREE.Vector3(0,1.35,0),off=new THREE.Vector3(),sph=new THREE.Spherical(),tp=new THREE.Vector3(),tt=new THREE.Vector3(),pv=new THREE.Vector3();
 
+
+/* ---------- Click to inspect: RMC or any server tray ---------- */
+const RMC_PARTS=[['i.MX95 SoC','Runs OpenBMC. Receives data from the FPGA over FlexSPI, keeps logs and serves Redfish and gNMI to the data center.'],
+ ['MachXO5-T FPGA','Platform root of trust and sideband state machine. Samples and time-stamps sensor data in hardware and drives the sideband signals.'],
+ ['Carrier buffers and ESD protection','Protect and condition every signal between the connectors and the chips.'],
+ ['OOB Ethernet','Management network link to the top-of-rack switch: Redfish over HTTPS, SSE and gNMI.'],
+ ['RS-485 / differential I2C','Modbus and PMBus to the power shelf and the CDU.'],
+ ['Hardware sideband','PRSNT#, PWR_EN, BMC_RST#, ALERT# and THROTTLE# to every tray.'],
+ ['27 leak LEDs','One per tray. Blue: no leak. Amber: leak detected. Off: no tray present (OCP RMC v1 rev 1.2, 7.5).'],
+ ['27 leak sensing and control ports','One RJ45 cable per tray carries that tray\'s leak signal and its power control (section 7.1).'],
+ ['5 rack leak sensor ports','Four-pin ports for leak sensors at the drip tray and the manifolds (section 7.1).'],
+ ['Memory and storage (typical)','LPDDR memory and eMMC for the i.MX95, and SPI flash for the FPGA configuration.'],
+ ['Power regulators (typical)','Convert the incoming supply into the voltages each chip needs.']];
+const RMC_PTS=[[-.2,0,-.08],[.1,0,-.08],[0,0,.2],[-.18,0,.41],[.1,0,.41],[.29,0,.41],[-.085,.04,.47],[-.085,0,.47],[-.31,-.034,.47],[-.24,0,-.24],[.19,0,-.3]];
+const TRAY_PARTS=[['LATU-DCSCM card','Management card: an i.MX95 BMC and a MachXO5-T FPGA look after this tray independently of the host.'],
+ ['Host CPU and memory','The server\'s main compute, cooled by a liquid cold plate.'],
+ ['GPU / PCIe accelerators','Run the AI workloads; the main source of power and heat in the tray.'],
+ ['OOB Ethernet','Tray management link, straight to the top-of-rack switch.'],
+ ['Hardware sideband','Presence, power enable, reset, alert and throttle signals from the RMC.'],
+ ['Intra-tray links','QSPI / LTPI and MCTP / PLDM between the DC-SCM card and the host.'],
+ ['Leak sensors','Around the cold plates and at the base of the tray (OCP RMC v1 rev 1.2, 7.2).'],
+ ['Leak sensing and control cable','Carries the tray\'s leak signal to the RMC and power control back.']];
+const TRAY_PTS=[[-.26,0,.3],[.05,0,0],[.06,0,-.3],[-.33,0,.41],[.3,0,.41],[-.05,0,.2],[.05,-.05,-.11],[.16,0,.41]];
+let insp=null,wasPlaying=false,wall=0;
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function pickAt(cx,cy){const r=cv.getBoundingClientRect();ndc.set((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);
+  const hit=ray.intersectObjects([hero.rmcG,...hero.trays.map(t=>t.g)],true).find(h=>h.object.visible);if(!hit)return null;
+  let o=hit.object;while(o&&o!==hero.rmcG&&!hero.trays.some(t=>t.g===o))o=o.parent;if(o===hero.rmcG)return{kind:'rmc'};const i=hero.trays.findIndex(t=>t.g===o);return i>=0?{kind:'tray',i}:null;}
+function openInspect(t){if(insp&&!insp.closing&&insp.kind===t.kind&&insp.i===t.i)return;
+  if(!insp){wasPlaying=playing;playing=false;try{voice.pause();}catch(e){}setIcon();yaw=0;pitch=0;zoom=1;}
+  insp={kind:t.kind,i:t.i,q:insp&&insp.kind===t.kind&&t.kind==='rmc'?insp.q:0,focus:-1,face:0,closing:false};
+  const P=t.kind==='rmc'?RMC_PARTS:TRAY_PARTS;
+  $('#inspT').textContent=t.kind==='rmc'?'Rack Management Controller':'Server tray '+(t.i+1)+' (Active Track)';
+  $('#inspS').textContent=t.kind==='rmc'?'i.MX95 + MachXO5-T, top of the rack. Pick a part:':'LATU-DCSCM, host and accelerators. All trays share this design. Pick a part:';
+  $('#inspL').innerHTML=P.map((x,k)=>'<button type="button" data-k="'+(k+1)+'">'+x[0]+'</button>').join('');
+  $('#inspD').textContent='';$('#insp').classList.add('show');$('#steps').classList.add('none');$('#app').classList.add('inspecting');
+  $('#stTitle').innerHTML='<b>LIVE</b>Exploring: '+$('#inspT').textContent;labelsEl.innerHTML='';activeLabels=[];setFocus(1);}
+function setFocus(k){if(!insp)return;insp.focus=k;const P=insp.kind==='rmc'?RMC_PARTS:TRAY_PARTS,X=insp.kind==='rmc'?RMC_PTS:TRAY_PTS;
+  [...$('#inspL').children].forEach(b=>b.classList.toggle('on',+b.dataset.k===k));$('#inspD').textContent=P[k-1][1];
+  labelsEl.innerHTML='';const d=document.createElement('div');d.className='label';d.textContent=P[k-1][0];labelsEl.appendChild(d);
+  const ti=insp.i;activeLabels=[{el:d,pos:new THREE.Vector3(...X[k-1]),at:null,ref:insp.kind==='rmc'?()=>hero.rmcG:()=>hero.trays[ti].g}];}
+function closeInspect(resume){if(!insp||insp.closing)return;insp.closing=true;insp.resume=resume!==false;$('#insp').classList.remove('show');labelsEl.innerHTML='';activeLabels=[];}
+function applyInspect(s,dt){const I=insp;I.q=clamp(I.q+(I.closing?-1:1)*dt/1.3);const q=I.q;
+  if(I.closing&&q<=0){insp=null;camera.clearViewOffset();camera.updateProjectionMatrix();$('#app').classList.remove('inspecting');const k=cur;cur=-1;enter(k);playing=I.resume?wasPlaying:false;setIcon();return false;}
+  s.rmc=.8;s.bus=[.1,.1,.1];
+  if(I.kind==='rmc'){const fT=(I.focus>=7&&I.focus<=9&&q>.95)?1:0;I.face+=(fT-I.face)*Math.min(1,dt*3);
+    s.rmcSlide=sm(0,.3,q);s.rmcOut=sm(.2,.75,q);s.rmcLid=sm(.65,1,q);s.rmcFocus=q>.95?I.focus:-1;s.rmcPulse=sm(.8,1,q);s.rmcFace=I.face*sm(.9,1,q);}
+  else{s.trIdx=I.i;s.trSlide=sm(0,.3,q);s.trOut=sm(.2,.75,q);s.trLid=sm(.65,1,q);s.trFocus=q>.95?I.focus:-1;s.trPulse=sm(.8,1,q);}
+  return true;}
+function inspectCam(){const I=insp,w=sm(0,.7,I.q);let P,G2;
+  if(I.kind==='rmc'){P=[.9,3.6,5.0];G2=[0,2.95,1.7];const f=I.face*sm(.9,1,I.q);if(f>0){const fr=W>860?Math.max(.45,(W-($('#insp').offsetWidth||300)-40)/W):1,d=Math.max(1.85,1.12/(Math.tan(camera.fov*Math.PI/360)*camera.aspect*fr));P=[0,lerp(3.6,3.14,f),lerp(5.0,2.4+d,f)];G2=[0,lerp(2.95,3.06,f),lerp(1.7,2.4,f)];}}
+  else{const dy=TY(I.i)-TY(TRX);P=[.9,3.0+dy,3.9];G2=[0,2.0+dy,1.1];}
+  const k=sm(0,1,I.q);let ox=0,oy=0;
+  if(W<=860){oy=($('#insp').offsetHeight||H*.46)*.5*k;P=[P[0]*(1+.3*k),P[1],G2[2]+(P[2]-G2[2])*(1+.3*k)];}
+  else ox=(($('#insp').offsetWidth||300)+24)*.5*k;
+  if(ox>1||oy>1)camera.setViewOffset(W,H,ox,oy,W,H);else camera.clearViewOffset();camera.updateProjectionMatrix();
+  tp.lerp(pv.set(...P),w);tt.lerp(pv.set(...G2),w);}
+$('#inspL').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFocus(+b.dataset.k);});
+$('#inspX').onclick=()=>closeInspect(true);
+let downAt=null,hoverT=0;
+cv.addEventListener('pointerdown',e=>{downAt={x:e.clientX,y:e.clientY};},true);
+cv.addEventListener('pointerup',e=>{if(!downAt)return;const m=Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y);downAt=null;if(m>6)return;const t=pickAt(e.clientX,e.clientY);if(t)openInspect(t);},true);
+cv.addEventListener('pointermove',e=>{if(drag||e.pointerType==='touch')return;const n=performance.now();if(n-hoverT<80)return;hoverT=n;const t=pickAt(e.clientX,e.clientY);cv.style.cursor=t?'pointer':'';
+  const tip=$('#pickTip');if(t&&!insp){tip.textContent='Click to open '+(t.kind==='rmc'?'the RMC':'server tray '+(t.i+1));const r=$('#stage').getBoundingClientRect();tip.style.transform='translate('+(e.clientX-r.left+14)+'px,'+(e.clientY-r.top+14)+'px)';tip.classList.add('show');}else tip.classList.remove('show');});
+cv.addEventListener('pointerleave',()=>$('#pickTip').classList.remove('show'));
 let W=1,H=1,hudW=300;
 function resize(){const st=$('#stage');W=Math.max(1,st.clientWidth);H=Math.max(1,st.clientHeight);renderer.setSize(W,H,false);const a=W/H;camera.aspect=a;
   // keep the scene's horizontal extent constant on narrow screens so the rack never gets cropped
@@ -644,7 +729,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{$('#side').d
 const userView=()=>Math.abs(yaw)+Math.abs(pitch)+Math.abs(zoom-1)>.02;
 $('#panelBtn').onclick=()=>{const on=$('#app').classList.toggle('collapsed');$('#panelBtn').classList.toggle('on',!on);$('#panelBtn').setAttribute('aria-pressed',String(!on));resize();};
 $('#vreset').onclick=()=>{yaw=0;pitch=0;zoom=1;};
-setTimeout(()=>$('#hint').classList.add('gone'),9000);
+setTimeout(()=>$('#hint').classList.add('gone'),20000);
 
 /* ---------- scene painting ---------- */
 function newState(){return{heat:Array(8).fill(.28),power:Array(8).fill(1),alert:Array(8).fill(0),bus:[.12,.12,.12],flow:1,leak:0,puddle:0,bb:1,rmc:.45,shelf:.35,cdu:.35,sw:0,tg:1,pump:0,pumpGlow:0,cloud:0,shield:0,fleet:0,eco:0,packets:[],sensor:Array(8).fill(0),valve:Array(8).fill(1),rmcSlide:0,rmcOut:0,rmcLid:0,rmcFocus:-1,rmcPulse:0,trSlide:0,trOut:0,trLid:0,trFocus:-1,trPulse:0};}
@@ -667,11 +752,12 @@ function paintDetail(s,T){
   hero.lscLeds.forEach((m,k)=>{m.material.color.setHex(k>=8?0x0b0f14:(s.alert[7-k]>.5?0xf2b84b:0x3b82f6));});
   hero.rmcHalo.forEach((h,k)=>{if(h)h.material.opacity=s.rmcFocus===k?.28+.2*Math.sin(T*7):0;});
   hero.rmcPulses.forEach(q=>{q.m.visible=s.rmcPulse>.05&&(s.rmcFocus<0||s.rmcFocus>=1);if(!q.m.visible)return;const u=fr(T*.5+q.j*.5+q.k*.13),pt=pathAt(hero.rmcPaths[q.k],u);q.m.position.set(pt[0],-.036,pt[1]);});
-  const tg=hero.trays[TRX].g,to=s.trOut,ts=s.trSlide;
-  tg.position.set(0,TY(TRX)+.28*to,lerp(0,.6,ts)+.6*to);tg.scale.setScalar(1+.9*to);tg.rotation.x=.6*to;
-  hero.trLid.position.y=hero.trLid.userData.y+.14*s.trLid;hero.trLidMat.opacity=1-.93*s.trLid;hero.trLid.visible=s.trLid<.97;
-  hero.trHalo.forEach((h,k)=>{if(h)h.material.opacity=s.trFocus===k?.28+.2*Math.sin(T*7):0;});
-  hero.trPulses.forEach(q=>{q.m.visible=s.trPulse>.05;if(!q.m.visible)return;const pt=pathAt(hero.trPath,fr(T*.45+q.j/3));q.m.position.set(pt[0],-.05,pt[1]);});
+  const ti=s.trIdx==null?TRX:s.trIdx;
+  hero.trays.forEach((tr,k)=>{const I=tr.int,on=k===ti,to=on?s.trOut:0,ts=on?s.trSlide:0,lid=on?s.trLid:0;
+    tr.g.position.set(0,TY(k)+.28*to,lerp(0,.6,ts)+.6*to);tr.g.scale.setScalar(1+.9*to);tr.g.rotation.x=.6*to;
+    if(!I)return;I.lid.position.y=I.lid.userData.y+.14*lid;I.lidMat.opacity=1-.93*lid;I.lid.visible=lid<.97;
+    I.halo.forEach((h,j)=>{if(h)h.material.opacity=on&&s.trFocus===j?.28+.2*Math.sin(T*7):0;});
+    I.pulses.forEach(q=>{q.m.visible=on&&s.trPulse>.05;if(!q.m.visible)return;const pt=pathAt(I.path,fr(T*.45+q.j/3));q.m.position.set(pt[0],-.05,pt[1]);});});
 }
 let flowPh=0,pulsePh=0,endDismissed=false;
 function paint(s,T,dt){
@@ -704,11 +790,12 @@ let paused3d=false;
 function frame(now){
   if(paused3d){last=now;requestAnimationFrame(frame);return;}
   const dt=Math.min(.1,(now-last)/1000);last=now;
-  if(playing){T+=dt*speed;if(T>=total){T=total;playing=false;}}
+  wall+=dt;
+  if(playing&&!insp){T+=dt*speed;if(T>=total){T=total;playing=false;}}
   let i=CH.length-1;for(let k=0;k<CH.length;k++){if(T<starts[k]+CH[k].dur){i=k;break;}}
   if(i!==cur){enter(i);setIcon();}
   const c=CH[i],p=clamp((T-starts[i])/c.dur);
-  const s=newState();c.apply(s,p,T-starts[i]);paint(s,T,dt);
+  const s=newState();let inspecting=false;if(insp)inspecting=applyInspect(s,dt);if(!inspecting)c.apply(s,p,T-starts[i]);paint(s,inspecting?wall:T,dt);
   // camera
   if(c.camKeys){const K=c.camKeys;let k=0;while(k<K.length-2&&p>=K[k+1][0])k++;const A=K[k],B=K[k+1],e=sm(0,1,(p-A[0])/Math.max(1e-6,B[0]-A[0]));
     tp.set(lerp(A[1][0],B[1][0],e),lerp(A[1][1],B[1][1],e),lerp(A[1][2],B[1][2],e));tt.set(lerp(A[2][0],B[2][0],e),lerp(A[2][1],B[2][1],e),lerp(A[2][2],B[2][2],e));}
@@ -716,13 +803,14 @@ function frame(now){
   tp.set(lerp(cm[0][0],cm[1][0],e),lerp(cm[0][1],cm[1][1],e),lerp(cm[0][2],cm[1][2],e));
   tt.set(lerp(cm[2][0],cm[3][0],e),lerp(cm[2][1],cm[3][1],e),lerp(cm[2][2],cm[3][2],e));}
   if(c.camAlt){const w=c.camAlt.w(p);if(w>0){const d=Math.max(c.camAlt.pos[2]-c.camAlt.tgt[2],1.05/(Math.tan(camera.fov*Math.PI/360)*camera.aspect));tp.lerp(pv.set(c.camAlt.pos[0],c.camAlt.pos[1],c.camAlt.tgt[2]+d),w);tt.lerp(pv.set(...c.camAlt.tgt),w);}}
+  if(insp)inspectCam();
   off.subVectors(tp,tt).multiplyScalar(zoom);sph.setFromVector3(off);sph.theta+=yaw;sph.phi=clamp(sph.phi+pitch,.25,1.55);off.setFromSpherical(sph);tp.copy(tt).add(off);
   const k=1-Math.exp(-dt*5);camPos.lerp(tp,k);camTgt.lerp(tt,k);camera.position.copy(camPos);camera.lookAt(camTgt);
   renderer.render(scene,camera);syncVoice();$('#vreset').classList.toggle('show',userView());
   // labels
   activeLabels.forEach(l=>{pv.copy(l.pos);if(l.ref)l.ref().localToWorld(pv);pv.project(camera);const vis=pv.z<1&&(!l.at||(p>=l.at[0]&&p<=l.at[1]));l.el.classList.toggle('on',vis);if(vis)l.el.style.transform='translate('+((pv.x*.5+.5)*W)+'px,'+((-pv.y*.5+.5)*H)+'px) translate(-50%,calc(-100% - 12px))';});
   // steps
-  if(c.steps){let k=-1;c.steps.forEach((x,j)=>{if(p>=x[0])k=j;});if(k!==stepIdx){stepIdx=k;const ps=$('#stepRow').children;for(let j=0;j<ps.length;j++){ps[j].classList.toggle('on',j===k);ps[j].classList.toggle('done',j<k);}$('#stepCap').innerHTML=k<0?'':'<b>'+(k+1)+' '+c.steps[k][1]+'</b>'+c.steps[k][2];}}
+  if(c.steps&&!insp){let k=-1;c.steps.forEach((x,j)=>{if(p>=x[0])k=j;});if(k!==stepIdx){stepIdx=k;const ps=$('#stepRow').children;for(let j=0;j<ps.length;j++){ps[j].classList.toggle('on',j===k);ps[j].classList.toggle('done',j<k);}$('#stepCap').innerHTML=k<0?'':'<b>'+(k+1)+' '+c.steps[k][1]+'</b>'+c.steps[k][2];}}
   // hud
   hc.setTransform(1,0,0,1,0,0);hc.clearRect(0,0,hudCv.width,hudCv.height);hc.setTransform(hudScale,0,0,hudScale,0,0);hc.globalAlpha=1;c.hud(hc,p);
   // controls
